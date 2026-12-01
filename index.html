@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,700;1,700&family=Reem+Kufi:wght@700&family=Noto+Naskh+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{--panel-bg:rgba(8,45,32,.85);--panel-border:#f5b942;--panel-input-bg:rgba(3,28,20,.9);--gold:#f5b942;--glow-color:rgba(245,185,66,.25);--body-bg:#02140e;--text-main:#f5b942;--btn-text-color:#fff}
 body.light-mode{--body-bg:#f4f7f6;--text-main:#111;--btn-text-color:#fff}
@@ -335,7 +336,6 @@ body.light-mode .nav-tab.active{background:#f5b942;color:#fff}
 </div>
 </div>
 <div id="advWrap" style="display:block"><div class="adv-inner"><canvas id="advCanvas" width="1536" height="1024"></canvas><div id="advStatus">جاري تحميل القالب...</div></div></div>
-<canvas id="teacherCanvas" width="1800" height="1350" style="display:none"></canvas>
 <div class="history-panel" id="historyPanelContainer" style="display:none"><h3><span>📜 سجل شهاداتي</span><input type="text" id="historySearchInput" class="history-search-input" placeholder="🔍 ابحث باسم الطالب..." oninput="filterHistoryList()"><button class="dev-tools-btn" onclick="openArchiveModal()" type="button" style="font-size:12px">📋 فتح الأرشيف</button></h3><div class="history-list" id="historyChipsList"></div></div>
 <div id="archiveModal" class="archive-modal"><div class="archive-box"><button class="close-modal-btn" onclick="closeArchiveModal()" type="button">✕</button><h3 style="color:var(--gold);text-align:center">🏛️ الأرشيف الشامل</h3><div style="overflow-x:auto"><table class="archive-table"><thead><tr><th>#</th><th>الاسم</th><th>القسم</th><th>اللون</th><th>التاريخ</th><th>استعراض</th></tr></thead><tbody id="archiveTableBody"></tbody></table></div><div style="text-align:center;margin-top:20px"><button class="btn btn-primary" onclick="closeArchiveModal()" type="button">إغلاق</button></div></div></div>
 <div id="devResetPinModal" class="pin-modal"><div class="pin-box"><h3 style="color:var(--gold)">🔐 رمز المطور</h3><input type="password" id="devPinInput" placeholder="رمز المطور" style="text-align:center;font-size:20px;margin:15px 0"><div style="display:flex;gap:10px;justify-content:center"><button class="btn btn-primary" onclick="verifyDevResetPin()" type="button">تنفيذ المسح</button><button class="btn" onclick="closeDevResetModal()" type="button">إلغاء</button></div><p id="devPinError" style="color:#ffbaba"></p></div></div>
@@ -648,144 +648,15 @@ function advInit(){
   document.querySelectorAll('#teacherRoleGroup .opt-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#teacherRoleGroup .opt-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('teacherRole').value=b.dataset.value;updateStudentPreview();advDraw();saveDraft();});
 }
 
-// ===== [19] رسم شهادة المعلم على Canvas (نفس طريقة شهادة الطالب) + التحميل والمشاركة =====
-const tchCanvas=$('teacherCanvas'),tchCtx=tchCanvas.getContext('2d');
-const TCH_W=1200,TCH_H=900,TCH_S=(tchCanvas.width/TCH_W)||1,TCH_GOLD='#f5b942';
-const tchImgs={logo:new Image(),title:new Image(),stamp:new Image(),orn:new Image()};
-const tchReady={logo:false,title:false,stamp:false,orn:false};
-const tchPalettes={
-  'cert-teacher-green':{bg:['#021c14','#0a3928','#01100b'],frame:'#032b1a',box:['#022618','#054c30'],sub:'#b9e6d0',logoBg:'#053b24'},
-  'cert-teacher-navy':{bg:['#0a1830','#192e4d','#071121'],frame:'#08152b',box:['#071324','#12284c'],sub:'#d7e2f0',logoBg:'#0e2242'},
-  'cert-teacher-maroon':{bg:['#32131d','#702d3b','#210b12'],frame:'#290e17',box:['#240c14','#522030'],sub:'#f0dfd5',logoBg:'#471927'}
-};
-function tchPal(){return tchPalettes[currentTeacherTheme]||tchPalettes['cert-teacher-green'];}
-function tchFont(family,size,weight){return weight+' '+size+'px "'+(family||'Cairo')+'",sans-serif';}
-function tchMeasure(txt,size,weight,family){const c=tchCtx;c.save();c.font=tchFont(family,size,weight);const w=c.measureText(String(txt)).width;c.restore();return w;}
-const tchTxtCache=new Map();
-function tchLineMetrics(txt,size,weight,family){
-  const key=(family||'Cairo')+'|'+size+'|'+weight+'|'+txt;
-  if(tchTxtCache.has(key))return tchTxtCache.get(key);
-  let m={h:Math.round(size*1.885),base:Math.round(size*1.16)};
-  try{
-    const d=document.createElement('div');
-    d.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;line-height:normal;font-size:'+size+'px;font-weight:'+weight+';font-family:"'+(family||'Cairo')+'",sans-serif';
-    d.textContent=String(txt);
-    const mk=document.createElement('span');mk.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
-    d.appendChild(mk);document.body.appendChild(d);
-    const dr=d.getBoundingClientRect(),mr=mk.getBoundingClientRect();
-    if(dr.height>0)m={h:dr.height,base:mr.bottom-dr.top};
-    d.remove();
-  }catch(e){}
-  tchTxtCache.set(key,m);
-  return m;
-}
-function tchTextAt(txt,x,baseY,size,weight,color,align,family){const c=tchCtx;c.save();c.font=tchFont(family,size,weight);c.fillStyle=color;c.textAlign=align||'center';c.textBaseline='alphabetic';c.direction='rtl';c.fillText(String(txt),x,baseY);c.restore();}
-function tchText(txt,x,y,size,weight,color,align,family){const m=tchLineMetrics(String(txt),size,weight,family);tchTextAt(txt,x,y-m.h/2+m.base,size,weight,color,align,family);}
-function tchRoundRect(x,y,w,h,r){const c=tchCtx;r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();}
-function tchDoubleBorder(x,y,w,h,r){const c=tchCtx;c.save();c.strokeStyle=TCH_GOLD;c.lineWidth=1;tchRoundRect(x+.5,y+.5,w-1,h-1,r);c.stroke();tchRoundRect(x+2.5,y+2.5,w-5,h-5,r-2);c.stroke();c.restore();}
-function tchBox(x,y,w,h,r,borderWidth){const c=tchCtx,th=tchPal();c.save();tchRoundRect(x,y,w,h,r);const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,th.box[0]);g.addColorStop(1,th.box[1]);c.fillStyle=g;c.fill();if(borderWidth>0){c.strokeStyle=TCH_GOLD;c.lineWidth=borderWidth;tchRoundRect(x+borderWidth/2,y+borderWidth/2,w-borderWidth,h-borderWidth,r-borderWidth/2);c.stroke();}c.restore();}
-function tchFitImage(img,x,y,w,h){const c=tchCtx,iw=img.naturalWidth||img.width||0,ih=img.naturalHeight||img.height||0;if(!iw||!ih)return;const s=Math.min(w/iw,h/ih),dw=iw*s,dh=ih*s;c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);}
-function tchWrap(txt,maxW,size,weight){const words=String(txt||'').trim().split(/\s+/).filter(Boolean),lines=[];let cur='';for(const w of words){const tt=cur?cur+' '+w:w;if(cur&&tchMeasure(tt,size,weight)>maxW){lines.push(cur);cur=w;}else cur=tt;}if(cur)lines.push(cur);return lines.length?lines:[''];}
-function tchChip(txt,x,y,size,weight,color,fill,radius,border,dash){const c=tchCtx;c.save();c.font=tchFont('Cairo',size,weight);const tw=c.measureText(String(txt)).width,w=Math.max(tw+(size>10?18:16),60),h=Math.max(size*2.3,22),cx=x-w/2,cy=y-h/2;tchRoundRect(cx,cy,w,h,radius);c.fillStyle=fill;c.fill();if(border==='h'){c.strokeStyle=TCH_GOLD;c.lineWidth=1;c.beginPath();c.moveTo(cx,cy+.5);c.lineTo(cx+w,cy+.5);c.moveTo(cx,cy+h-.5);c.lineTo(cx+w,cy+h-.5);c.stroke();}else{c.strokeStyle=TCH_GOLD;c.lineWidth=1;if(dash&&c.setLineDash)c.setLineDash([3,3]);tchRoundRect(cx+.5,cy+.5,w-1,h-1,radius);c.stroke();if(dash&&c.setLineDash)c.setLineDash([]);}c.restore();tchText(txt,x,y,size,weight,color,'center');}
-function tchDraw(){
-  const c=tchCtx,th=tchPal(),W=TCH_W,H=TCH_H;
-  c.setTransform(TCH_S,0,0,TCH_S,0,0);c.clearRect(0,0,W,H);
-  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,th.bg[0]);bg.addColorStop(.48,th.bg[1]);bg.addColorStop(1,th.bg[2]);
-  c.fillStyle=bg;c.fillRect(0,0,W,H);
-  c.save();c.strokeStyle=TCH_GOLD;c.lineWidth=12;c.strokeRect(6,6,W-12,H-12);
-  c.strokeStyle=th.frame;c.lineWidth=24;c.strokeRect(36,36,W-72,H-72);
-  c.strokeStyle=TCH_GOLD;c.lineWidth=3;c.strokeRect(21.5,21.5,W-43,H-43);
-  c.strokeStyle='#d8ad51';c.lineWidth=2;c.strokeRect(16,16,W-32,H-32);
-  c.strokeStyle=TCH_GOLD;c.lineWidth=2;c.strokeRect(51,51,W-102,H-102);
-  c.strokeStyle='rgba(245,185,66,.5)';c.lineWidth=1;c.strokeRect(44.5,44.5,W-89,H-89);c.restore();
-  if(tchReady.orn){c.save();c.globalAlpha=.1;tchFitImage(tchImgs.orn,250,150,700,600);c.restore();}
-  // ===== الهيدر =====
-  c.save();c.strokeStyle=TCH_GOLD;c.lineWidth=1;c.beginPath();c.moveTo(82,206.5);c.lineTo(1118,206.5);c.stroke();c.restore();
-  tchText('أكاديمية تبيان',1118,108.5,28,900,TCH_GOLD,'right');
-  tchText('للقرآن الكريم والعلوم الشرعية',1118,149,15,700,th.sub,'right');
-  if(tchReady.title)tchFitImage(tchImgs.title,405,67,390,112);
-  c.save();tchRoundRect(82,89,188.3,68,40);c.fillStyle=th.logoBg;c.fill();c.strokeStyle=TCH_GOLD;c.lineWidth=2;c.stroke();c.restore();
-  c.save();c.beginPath();c.arc(228.3,123,24,0,Math.PI*2);c.fillStyle='#fff';c.fill();c.strokeStyle=TCH_GOLD;c.lineWidth=2;c.stroke();c.restore();
-  if(tchReady.logo){c.save();c.beginPath();c.arc(228.3,123,21,0,Math.PI*2);c.clip();tchFitImage(tchImgs.logo,206.2,100.9,44.2,44.2);c.restore();}
-  tchText('أكاديمية تبيان',145.2,123,15,700,TCH_GOLD,'center');
-  // ===== الجسم =====
-  const praise=($('dispPraise')&&$('dispPraise').textContent)||'';
-  const name=($('dispName')&&$('dispName').textContent)||'';
-  const caption=($('dispCaption')&&$('dispCaption').textContent)||'';
-  const ach=($('dispAchievement')&&$('dispAchievement').textContent)||'';
-  const reason=($('dispReason')&&$('dispReason').textContent)||'';
-  let nameF=Math.max(24,Math.min(90,Number($('teacherNameFontSize').value)||52));
-  let achF=Math.max(18,Math.min(60,Number($('teacherTitleFontSize').value)||42));
-  let duaF=Math.max(14,Math.min(45,Number($('teacherDuaFontSize').value)||28));
-  const LH=1.885,starW=tchMeasure('❖',20,400)||20;
-  let nameW=tchMeasure(name,nameF,900);
-  while(nameF>24&&(nameW+150)>1010){nameF-=2;nameW=tchMeasure(name,nameF,900);}
-  const nameBoxH=Math.round(nameF*LH),panelW=Math.min(1036,Math.max(560,nameW+90+30+2*starW)),panelH=nameBoxH+32;
-  let achW=tchMeasure(ach,achF,900);
-  while(achF>18&&(achW+82)>1000){achF-=2;achW=tchMeasure(ach,achF,900);}
-  const achBoxW=achW+82,achBoxH=Math.round(achF*LH)+28,captionH=Math.round(23*LH);
-  const duaLines=tchWrap(reason,828,duaF,800),duaLineH=Math.round(duaF*LH),reasonH=Math.max(80,duaLines.length*duaLineH+28);
-  const bodyTop=207,bodyH=505,padT=15,padB=15;
-  const totalH=45+panelH+captionH+10+achBoxH+reasonH;
-  const gap=Math.max(4,(bodyH-padT-padB-totalH)/5);
-  let y=bodyTop+padT+gap;
-  const praiseY=y;y+=45+gap;
-  const panelY=y;y+=panelH+gap;
-  const captionY=y;y+=captionH+10;
-  const achY=y;y+=achBoxH+gap;
-  const reasonY=y,cx=600;
-  tchText(praise,cx,praiseY+22.5,24,900,TCH_GOLD,'center');
-  const panelX=cx-panelW/2;
-  tchBox(panelX,panelY,panelW,panelH,28,2);
-  tchText('❖',panelX+45+starW/2,panelY+panelH/2,20,400,TCH_GOLD,'center');
-  tchText('❖',panelX+panelW-45-starW/2,panelY+panelH/2,20,400,TCH_GOLD,'center');
-  tchText(name,cx,panelY+panelH/2,nameF,900,TCH_GOLD,'center');
-  tchText(caption,cx,captionY+captionH/2,23,900,th.sub,'center');
-  const achX=cx-achBoxW/2;
-  tchBox(achX,achY,achBoxW,achBoxH,28,2);
-  tchText(ach,cx,achY+achBoxH/2,achF,900,TCH_GOLD,'center');
-  const reasonX=cx-440;
-  tchBox(reasonX,reasonY,880,reasonH,12,2);
-  const rMet=tchLineMetrics(reason,duaF,800),rShift=rMet.base-rMet.h/2;
-  const dY=reasonY+reasonH/2-((duaLines.length-1)*duaLineH)/2+rShift;
-  duaLines.forEach((l,i)=>tchTextAt(l,cx,dY+i*duaLineH,duaF,800,TCH_GOLD,'center'));
-  // ===== الفوتر =====
-  const fy=712;
-  c.save();c.strokeStyle=TCH_GOLD;c.lineWidth=1;c.beginPath();c.moveTo(82,fy+.5);c.lineTo(1118,fy+.5);c.stroke();c.restore();
-  const sbBottom=fy+17+88,sbH=79.5,sbTop=sbBottom-sbH;
-  const sigA={x:750.3,w:367.7},sigB={x:82,w:367.7};
-  function tchSig(col,label,val){
-    const ccx=col.x+col.w/2;
-    let f=17;while(f>11&&tchMeasure(val,f,900)>col.w-14){f--;}
-    tchText(label,ccx,sbTop+16,17,800,th.sub,'center');
-    c.save();c.strokeStyle=TCH_GOLD;c.lineWidth=1.5;c.beginPath();c.moveTo(ccx-95,sbTop+39);c.lineTo(ccx+95,sbTop+39);c.stroke();c.restore();
-    tchText(val,ccx,sbTop+47.5+16,f,900,TCH_GOLD,'center');
-  }
-  tchSig(sigA,($('dispLabelLeft')&&$('dispLabelLeft').textContent)||'اعتماد المشرف',($('dispSigLeft')&&$('dispSigLeft').textContent)||'اسم المشرف');
-  tchSig(sigB,'اعتماد الإدارة',($('dispSigRight')&&$('dispSigRight').textContent)||'إدارة أكاديمية تبيان');
-  const metaX=621.7+102.6/2;
-  tchChip((($('dispPrintDate')&&$('dispPrintDate').textContent)||'—'),metaX,744.5+13,11,800,th.sub,'rgba(0,0,0,.15)',6,'h',false);
-  tchChip((($('dispCertNumber')&&$('dispCertNumber').textContent)||'—'),metaX,778.5+12.5,10,900,TCH_GOLD,'rgba(0,0,0,.25)',5,'all',true);
-  const centerX=475.7+60;
-  if(tchReady.stamp)tchFitImage(tchImgs.stamp,centerX-28,730,56,56);
-  tchChip('ختم الأكاديمية',centerX,792+13,11,800,th.sub,'rgba(0,0,0,.15)',6,'h',false);
-  tchText('Designed & Developed by The electronic software system',1123,861.5,14,800,th.sub,'right','Aref Ruqaa');
-}
-function tchInit(){
-  tchImgs.logo.onload=()=>{tchReady.logo=true;};
-  tchImgs.title.onload=()=>{tchReady.title=true;};
-  tchImgs.stamp.onload=()=>{tchReady.stamp=true;};
-  tchImgs.orn.onload=()=>{tchReady.orn=true;};
-  tchImgs.logo.src='logo.png';tchImgs.title.src='title-diwan.png';tchImgs.stamp.src='stamp.png';tchImgs.orn.src='ornament.png';
-  try{tchDraw();}catch(e){}
-  Promise.all([document.fonts.load('400 20px "Cairo"'),document.fonts.load('700 20px "Cairo"'),document.fonts.load('800 20px "Cairo"'),document.fonts.load('900 20px "Cairo"'),document.fonts.load('800 14px "Aref Ruqaa"')]).then(async()=>{try{await document.fonts.ready;}catch(e){}try{tchTxtCache.clear();tchDraw();}catch(e){}}).catch(()=>{});
-}
+// ===== [19] توليد الصور والتحميل =====
+function generateCanvasSafe(){return html2canvas($('certificate'),{scale:2,useCORS:true,backgroundColor:null});}
 async function downloadTeacherCert(){
   const name=$('teacherName').value.trim(),title=$('teacherTitle').value.trim();
   if(!name||!title){showToast('اكتب اسم المعلم وعنوان التكريم الأول','warning');return;}
   getOrCreateCertNumber(true);
-  updateTeacherPreview();tchDraw();
-  const a=document.createElement('a');a.download=`شهادة-${name}.png`;a.href=tchCanvas.toDataURL('image/png');a.click();
+  updateTeacherPreview();
+  const canvas=await generateCanvasSafe();
+  const a=document.createElement('a');a.download=`شهادة-${name}.png`;a.href=canvas.toDataURL('image/png');a.click();
   saveToMasterArchive(name,'teachers',currentTeacherTheme);
   showToast(`تم تحميل الشهادة برقم ${currentCertNumber}`,'success');
 }
@@ -802,6 +673,8 @@ function waOpen(text){const u='https://wa.me/?text='+encodeURIComponent(text);co
 function waDownload(blob,fname){const a=document.createElement('a');a.download=fname;a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();}
 function waTeacherMsg(name,title){return 'السلام عليكم ورحمة الله وبركاته\nمعلمنا المكرم الأستاذ '+name+'، تتشرف أكاديمية تبيان بتكريمكم، وهذه شهادتكم.\nبارك الله فيكم.';}
 function waStudentMsg(name,honor){const female=($('studentGender')&&$('studentGender').value==='الطالبة المتميزة');return 'السلام عليكم ورحمة الله وبركاته\n'+(female?'بنتنا المكرمة ':'ابننا المكرم ')+name+'، تتشرف أكاديمية تبيان بتكريمكم، وهذه شهادتكم.\nبارك الله فيكم.';}
+let teacherShareCache=null;
+function teacherShareKey(){return ['teacherName','teacherTitle','supervisorName','adminName','teacherReason','teacherNameFontSize','teacherTitleFontSize','teacherDuaFontSize'].map(id=>($(id)?$(id).value:'')).join('|')+'|'+(typeof currentTeacherTheme!=='undefined'?currentTeacherTheme:'');}
 /* يرجع: 'ok' | 'cancel' | 'gesture' (انتهت صلاحية الضغطة) | 'unsupported' */
 let lastShareDiag='';
 async function tryShareFile(blob,fname,msg){
@@ -836,70 +709,65 @@ function waFallback(blob,fname,msg){
   waDownload(blob,fname);try{navigator.clipboard.writeText(msg);}catch(_){}waOpen(msg);
   showToast('المتصفح منع مشاركة الصورة. تم تحميلها، أرفقها يدويًا. سبب: '+(lastShareDiag||'؟'),'info');
 }
+let teacherPreTimer=null,teacherPreBusy=false;
+function teacherPrerender(){
+  clearTimeout(teacherPreTimer);
+  teacherPreTimer=setTimeout(async()=>{
+    if(teacherPreBusy||currentMode!=='teachers')return;
+    if(!$('teacherName').value.trim()||!$('teacherTitle').value.trim())return;
+    const key=teacherShareKey();if(teacherShareCache&&teacherShareCache.key===key)return;
+    teacherPreBusy=true;
+    try{updateTeacherPreview();const canvas=await generateCanvasSafe();const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));teacherShareCache={key,blob};}catch(_){}
+    teacherPreBusy=false;
+  },900);
+}
+['teacherName','teacherTitle','supervisorName','adminName','teacherReason','teacherNameFontSize','teacherTitleFontSize','teacherDuaFontSize'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',teacherPrerender);});
 async function shareTeacherCertificateDirect(){
   const name=$('teacherName').value.trim(),title=$('teacherTitle').value.trim();
   if(!name||!title){showToast('اكتب اسم المعلم وعنوان التكريم الأول','warning');return;}
-  
-  // 1. توليد رقم الشهادة وحفظها في الأرشيف والشيت فوراً لضمان عدم ضياعها
-  getOrCreateCertNumber(true);
-  updateTeacherPreview();
-  tchDraw();
-  saveToMasterArchive(name,'teachers',currentTeacherTheme);
-  
+  const key=teacherShareKey(),fname=`شهادة-${name}.png`,msg=waTeacherMsg(name,title);
   try{
-    const blob=await new Promise(r=>tchCanvas.toBlob(r,'image/png'));
-    if(!blob)throw new Error('blob-null');
-    const fname=`شهادة-${name}.png`,msg=waTeacherMsg(name,title);
-    
-    // 2. محاولة المشاركة المباشرة
-    const r=await tryShareFile(blob,fname,msg);
-    if(r==='cancel')return;
-    if(r!=='ok'){
-      waFallback(blob,fname,msg);
-    } else {
-      showToast(`تم إصدار الشهادة وحفظها برقم ${currentCertNumber}`,'success');
+    if(teacherShareCache&&teacherShareCache.key===key){
+      /* الصورة جاهزة: المشاركة فورًا بدون أي انتظار عشان المتصفح يقبلها */
+      const r=await tryShareFile(teacherShareCache.blob,fname,msg);
+      if(r==='cancel')return;
+      if(r!=='ok')waFallback(teacherShareCache.blob,fname,msg);
+      else saveToMasterArchive(name,'teachers',currentTeacherTheme);
+      return;
     }
-  }catch(e){
-    showToast('تم الحفظ في الأرشيف، جاري التحميل للتعذر','info');
-    downloadTeacherCert();
-  }
+    getOrCreateCertNumber(true);
+    updateTeacherPreview();
+    showToast('جاري تجهيز الشهادة...','info');
+    const canvas=await generateCanvasSafe();
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    teacherShareCache={key,blob};
+    const r=await tryShareFile(blob,fname,msg);
+    if(r==='ok'){saveToMasterArchive(name,'teachers',currentTeacherTheme);return;}
+    if(r==='cancel')return;
+    if(r==='gesture'){showToast('الشهادة جاهزة ✅ اضغط «مشاركة عبر واتساب» مرة تانية','success');return;}
+    waFallback(blob,fname,msg);
+  }catch(e){showToast('تعذر إنشاء صورة الشهادة','error');downloadTeacherCert();}
 }
-
 async function shareStudentCertificateDirect(){
   const name=$('studentName').value.trim(),honor=$('studentAchievement').value.trim();
   if(!name||!honor){showToast('اكتب اسم الطالب وعنوان التكريم الأول','warning');return;}
-  
-  // 1. توليد رقم الشهادة وحفظها في الأرشيف والشيت فوراً لضمان عدم ضياعها
   getOrCreateCertNumber(true);
-  updateStudentPreview();
-  advDraw();
-  saveToMasterArchive(name,'adv',advTemplateFile);
-  
+  updateStudentPreview();advDraw();
   try{
     const blob=await new Promise(r=>advCanvas.toBlob(r,'image/png'));
-    if(!blob)throw new Error('blob-null');
     const fname=`شهادة-${name}.png`,msg=waStudentMsg(name,honor);
-    
-    // 2. محاولة المشاركة المباشرة
     const r=await tryShareFile(blob,fname,msg);
     if(r==='cancel')return;
-    if(r!=='ok'){
-      waFallback(blob,fname,msg);
-    } else {
-      showToast(`تم إصدار الشهادة وحفظها برقم ${currentCertNumber}`,'success');
-    }
-  }catch(e){
-    showToast('تم الحفظ في الأرشيف، جاري التحميل للتعذر','info');
-    downloadStudentCert();
-  }
+    if(r!=='ok')waFallback(blob,fname,msg);
+    else saveToMasterArchive(name,'adv',advTemplateFile);
+  }catch(e){showToast('تعذر إنشاء صورة الشهادة','error');downloadStudentCert();return;}
 }
-
 // ===== [20] المستمعين =====
 ['teacherName','teacherTitle','supervisorName','adminName','teacherReason','teacherNameFontSize','teacherTitleFontSize','teacherDuaFontSize'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{updateTeacherPreview();updateProgress();});});
 ['studentName','studentAchievement','studentTeacher','studentReason','nameFontSize','honorFontSize','duaFontSize'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{updateStudentPreview();advDraw();updateProgress();});});
 document.addEventListener('input',saveDraft);
 document.addEventListener('change',saveDraft);
-document.addEventListener('DOMContentLoaded',()=>{advInit();loadDraft();updateTeacherPreview();updateStudentPreview();renderHistory();renderSupervisorStats();updateProgress();tchInit();});
+document.addEventListener('DOMContentLoaded',()=>{advInit();loadDraft();updateTeacherPreview();updateStudentPreview();renderHistory();renderSupervisorStats();updateProgress();});
 window.addEventListener('load',()=>{updateTeacherPreview();updateStudentPreview();advDraw();});
 </script>
 </body>
