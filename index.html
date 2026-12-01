@@ -329,7 +329,7 @@ body.light-mode .nav-tab.active{background:#f5b942;color:#fff}
 <footer class="cert-footer">
 <div class="signature-box"><div class="signature-space" id="dispLabelLeft">اعتماد المشرف</div><div class="signature-line"></div><div class="signature-label" id="dispSigLeft">اسم المشرف</div></div>
 <div class="cert-footer-meta"><div class="print-date" id="dispPrintDate">—</div><div class="cert-number" id="dispCertNumber">—</div></div>
-<div class="cert-footer-center"><div class="stamp-holder"><img src="khetm.png" alt="" class="footer-stamp-img" onerror="this.closest('.cert-footer-center').classList.add('no-stamp')"></div><div class="stamp-caption">ختم الأكاديمية</div></div>
+<div class="cert-footer-center"><div class="stamp-holder"><img src="stamp.png" alt="" class="footer-stamp-img" onerror="this.closest('.cert-footer-center').classList.add('no-stamp')"></div><div class="stamp-caption">ختم الأكاديمية</div></div>
 <div class="signature-box"><div class="signature-space">اعتماد الإدارة</div><div class="signature-line"></div><div class="signature-label" id="dispSigRight">إدارة أكاديمية تبيان</div></div>
 </footer>
 <div class="designer-credits">Designed & Developed by The electronic software system</div>
@@ -671,26 +671,57 @@ async function downloadStudentCert(){
 }
 function waOpen(text){const u='https://wa.me/?text='+encodeURIComponent(text);const w=window.open(u,'_blank');if(!w)location.href=u;}
 function waDownload(blob,fname){const a=document.createElement('a');a.download=fname;a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();}
-function waTeacherMsg(name,title){return 'السلام عليكم ورحمة الله وبركاته\nمعلمنا المكرم  '+name+'، تتشرف أكاديمية تبيان بتكريمكم، وهذه شهادتكم.\nبارك الله فيكم.🌹';}
+function waTeacherMsg(name,title){return 'السلام عليكم ورحمة الله وبركاته\nمعلمنا المكرم الأستاذ '+name+'، تتشرف أكاديمية تبيان بتكريمكم، وهذه شهادتكم.\nبارك الله فيكم.';}
 function waStudentMsg(name,honor){const female=($('studentGender')&&$('studentGender').value==='الطالبة المتميزة');return 'السلام عليكم ورحمة الله وبركاته\n'+(female?'بنتنا المكرمة ':'ابننا المكرم ')+name+'، تتشرف أكاديمية تبيان بتكريمكم، وهذه شهادتكم.\nبارك الله فيكم.';}
 let teacherShareCache=null;
 function teacherShareKey(){return ['teacherName','teacherTitle','supervisorName','adminName','teacherReason','teacherNameFontSize','teacherTitleFontSize','teacherDuaFontSize'].map(id=>($(id)?$(id).value:'')).join('|')+'|'+(typeof currentTeacherTheme!=='undefined'?currentTeacherTheme:'');}
 /* يرجع: 'ok' | 'cancel' | 'gesture' (انتهت صلاحية الضغطة) | 'unsupported' */
+let lastShareDiag='';
 async function tryShareFile(blob,fname,msg){
-  const file=new File([blob],fname,{type:'image/png'});
-  try{
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});return 'ok';}
-    return 'unsupported';
-  }catch(e){
-    if(e&&e.name==='AbortError')return 'cancel';
-    if(e&&e.name==='NotAllowedError')return 'gesture';
-    return 'unsupported';
+  const diag=[];
+  diag.push('secure='+(window.isSecureContext?1:0));
+  diag.push('share='+(navigator.share?1:0));
+  diag.push('canShare='+(navigator.canShare?1:0));
+  if(!navigator.share||!navigator.canShare){lastShareDiag=diag.join(' ');return 'unsupported';}
+  const attempts=[
+    {name:fname,withText:true},
+    {name:'certificate.png',withText:true},
+    {name:'certificate.png',withText:false}
+  ];
+  for(const at of attempts){
+    try{
+      const file=new File([blob],at.name,{type:'image/png'});
+      const data=at.withText?{files:[file],text:msg}:{files:[file]};
+      if(!navigator.canShare(data)){diag.push('cantShare:'+at.name+(at.withText?'+t':''));continue;}
+      await navigator.share(data);
+      if(!at.withText){try{await navigator.clipboard.writeText(msg);showToast('تم نسخ الرسالة، الصقها مع الصورة','info');}catch(_){}}
+      lastShareDiag='';return 'ok';
+    }catch(e){
+      if(e&&e.name==='AbortError')return 'cancel';
+      diag.push((e&&e.name||'err')+':'+at.name+(at.withText?'+t':''));
+      if(e&&e.name==='NotAllowedError'){lastShareDiag=diag.join(' ');return 'gesture';}
+    }
   }
+  lastShareDiag=diag.join(' ');
+  return 'unsupported';
 }
 function waFallback(blob,fname,msg){
-  waDownload(blob,fname);waOpen(msg);
-  showToast('تم تحميل الشهادة وفتح واتساب برسالة جاهزة - أرفق الصورة','info');
+  waDownload(blob,fname);try{navigator.clipboard.writeText(msg);}catch(_){}waOpen(msg);
+  showToast('المتصفح منع مشاركة الصورة. تم تحميلها، أرفقها يدويًا. سبب: '+(lastShareDiag||'؟'),'info');
 }
+let teacherPreTimer=null,teacherPreBusy=false;
+function teacherPrerender(){
+  clearTimeout(teacherPreTimer);
+  teacherPreTimer=setTimeout(async()=>{
+    if(teacherPreBusy||currentMode!=='teachers')return;
+    if(!$('teacherName').value.trim()||!$('teacherTitle').value.trim())return;
+    const key=teacherShareKey();if(teacherShareCache&&teacherShareCache.key===key)return;
+    teacherPreBusy=true;
+    try{updateTeacherPreview();const canvas=await generateCanvasSafe();const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));teacherShareCache={key,blob};}catch(_){}
+    teacherPreBusy=false;
+  },900);
+}
+['teacherName','teacherTitle','supervisorName','adminName','teacherReason','teacherNameFontSize','teacherTitleFontSize','teacherDuaFontSize'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',teacherPrerender);});
 async function shareTeacherCertificateDirect(){
   const name=$('teacherName').value.trim(),title=$('teacherTitle').value.trim();
   if(!name||!title){showToast('اكتب اسم المعلم وعنوان التكريم الأول','warning');return;}
