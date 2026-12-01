@@ -13,71 +13,108 @@
 body.light-mode{--body-bg:#f4f7f6;--text-main:#111;--btn-text-color:#fff}
 *{box-sizing:border-box}
 body{margin:0;padding:18px;background:var(--body-bg);color:var(--text-main);font-family:'Cairo',sans-serif;transition:background .6s,color .6s}
-.app-header{text-align:center;margin:10px auto 20px;position:relative}
-.app-header h1{color:var(--gold);font-size:32px;margin-bottom:6px}
-.app-header p{color:var(--gold);opacity:.9;margin:0}
-.mode-toggle-btn{position:absolute;top:0;left:10px;background:var(--panel-input-bg);color:var(--gold);border:1px solid var(--panel-border);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+
+/* ============ [1] Header فخم ============ */
+.app-header{text-align:center;margin:10px auto 22px;padding:30px 20px 26px;position:relative;max-width:1050px;border-radius:22px;background:radial-gradient(circle at 50% 0%,rgba(245,185,66,.20),transparent 65%),linear-gradient(135deg,#02140e 0%,#082d20 60%,#02140e 100%);border:1px solid rgba(245,185,66,.35);overflow:hidden;box-shadow:0 10px 35px rgba(0,0,0,.4),inset 0 1px 0 rgba(245,185,66,.15)}
+.app-header::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(245,185,66,.08) 1px,transparent 1px);background-size:22px 22px;opacity:.5}
+.app-header::after{content:"";position:absolute;bottom:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#f5b942,transparent)}
+.app-header h1{color:var(--gold);font-family:'Aref Ruqaa',serif;font-size:44px;letter-spacing:1.5px;margin:4px 0 8px;text-shadow:0 0 22px rgba(245,185,66,.55),0 2px 4px rgba(0,0,0,.5);position:relative;z-index:1}
+.app-header p{color:var(--gold);opacity:.92;margin:0;font-size:15px;letter-spacing:.8px;position:relative;z-index:1}
+
+/* ============ [2] زرار الوضع الليلي ============ */
+.mode-toggle-btn{position:absolute;top:14px;left:14px;width:auto;height:auto;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:800;background:rgba(3,28,20,.85);color:var(--gold);border:1.5px solid var(--gold);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.35s;z-index:5}
+.mode-toggle-btn:hover{background:var(--gold);color:#02140e;transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,185,66,.45)}
+
 .dev-status-bar{max-width:1050px;margin:0 auto 20px;background:linear-gradient(135deg,rgba(8,45,32,.95),rgba(3,20,14,.95));border:2px solid var(--panel-border);border-radius:16px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 20px var(--glow-color)}
 .dev-status-bar .info-item{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--gold)}
 .system-status-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(37,211,102,.15);border:1px solid #25d366;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:#25d366}
 .pulsing-dot{width:10px;height:10px;background:#25d366;border-radius:50%;animation:liveDotPulse 1.5s infinite}
 @keyframes liveDotPulse{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{transform:scale(1);box-shadow:0 0 0 8px rgba(37,211,102,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.dev-tools-btn{background:var(--panel-input-bg);color:var(--gold);border:1px solid var(--panel-border);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.dev-tools-btn:hover{background:var(--panel-border);color:var(--btn-text-color)}
-.dev-status-bar a.dev-phone{background:#25d366;color:#fff!important;padding:6px 14px;border-radius:20px;text-decoration:none;font-weight:900;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.dev-tools-btn{background:var(--panel-input-bg);color:var(--gold);border:1px solid var(--panel-border);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.25s}
+.dev-tools-btn:hover{background:var(--panel-border);color:#fff}
+.dev-status-bar a.dev-phone{background:#25d366;color:#fff!important;padding:6px 14px;border-radius:20px;text-decoration:none;font-weight:900;font-size:13px;display:inline-flex;align-items:center;gap:5px;transition:.25s}
+.dev-status-bar a.dev-phone:hover{background:#128c4a;transform:translateY(-1px)}
+
 .section-nav{display:flex;justify-content:center;gap:15px;max-width:1050px;margin:0 auto 20px}
-.nav-tab{flex:1;padding:14px;border:2px solid var(--panel-border);border-radius:12px;background:var(--panel-input-bg);color:var(--gold);font-size:18px;font-weight:bold;cursor:pointer;text-align:center;transition:.4s}
+.nav-tab{flex:1;padding:14px;border:2px solid var(--panel-border);border-radius:12px;background:var(--panel-input-bg);color:var(--gold);font-size:18px;font-weight:bold;cursor:pointer;text-align:center;transition:.4s;position:relative;overflow:hidden}
+.nav-tab::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-100%);transition:transform .6s}
+.nav-tab:hover::before{transform:translateX(100%)}
 .nav-tab:hover,.nav-tab.active{background:var(--panel-border);color:#fff;box-shadow:0 0 20px var(--glow-color);transform:translateY(-2px)}
+.nav-tab.active{box-shadow:0 0 24px var(--glow-color),inset 0 1px 0 rgba(255,255,255,.2)}
+
 .panel{max-width:1050px;margin:0 auto 24px;padding:22px;background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.15),0 0 20px var(--glow-color);position:relative;overflow:hidden}
-.progress-wrapper{margin-bottom:22px;background:rgba(0,0,0,.15);padding:12px 16px;border-radius:14px;border:1px solid rgba(245,185,66,.2)}
-.progress-header-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:800;color:var(--gold)}
-.progress-badge{background:var(--panel-border);color:#fff;padding:3px 10px;border-radius:20px;font-size:12px}
-.progress-container{width:100%;height:10px;background:rgba(0,0,0,.25);border-radius:10px;overflow:hidden}
-.progress-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold) 0%,#fff 50%,var(--gold) 100%);background-size:200% 100%;border-radius:10px;transition:width .4s;animation:shineAnimation 2s infinite linear}
-@keyframes shineAnimation{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.hidden-section{display:none!important}
 .panel h2{text-align:center;color:var(--gold);font-size:22px;margin-bottom:15px}
+
+.progress-wrapper{margin-bottom:22px;background:linear-gradient(135deg,rgba(245,185,66,.08),rgba(0,0,0,.25));padding:12px 16px;border-radius:14px;border:1px solid rgba(245,185,66,.25);box-shadow:inset 0 1px 0 rgba(245,185,66,.15)}
+.progress-header-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:800;color:var(--gold)}
+.progress-badge{background:var(--panel-border);color:#fff;padding:3px 10px;border-radius:20px;font-size:12px;box-shadow:0 2px 8px rgba(245,185,66,.35);font-weight:900;letter-spacing:.3px}
+.progress-container{width:100%;height:10px;background:rgba(0,0,0,.25);border-radius:10px;overflow:hidden}
+.progress-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold) 0%,#fff 50%,var(--gold) 100%);background-size:200% 100%;border-radius:10px;transition:width .4s;animation:shineAnimation 2s infinite linear;box-shadow:0 0 12px rgba(245,185,66,.6)}
+@keyframes shineAnimation{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.hidden-section{display:none!important}
+
 .presets-box{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;background:rgba(0,0,0,.05);padding:12px;border-radius:10px;border:1px dashed var(--panel-border)}
-.preset-chip{background:var(--panel-input-bg);border:1px solid var(--panel-border);color:var(--gold);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
-.preset-chip:hover{background:var(--panel-border);color:#fff}
+.preset-chip{background:var(--panel-input-bg);border:1px solid var(--panel-border);color:var(--gold);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:.25s}
+.preset-chip:hover{background:var(--panel-border);color:#fff;transform:translateY(-2px)}
 .preset-note{font-size:12px;color:var(--gold);opacity:.9;background:rgba(245,185,66,.1);border-right:3px solid var(--gold);padding:8px 12px;border-radius:6px;margin-bottom:15px;line-height:1.5;font-weight:600}
+
 .form-row{display:flex;gap:14px}
 .form-group{flex:1;min-width:0;margin-bottom:14px}
-label{display:block;margin-bottom:6px;color:var(--gold);font-weight:700;font-size:14px}
-input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--panel-border);background:var(--panel-input-bg);color:var(--gold);font:inherit;font-weight:700}
-input::placeholder{color:var(--gold);opacity:.55}
-input:focus,textarea:focus{outline:none;box-shadow:0 0 12px var(--glow-color)}
+label{display:block;margin-bottom:7px;color:var(--gold);font-weight:700;font-size:12.5px;letter-spacing:.5px;opacity:.92}
+input,textarea,select{width:100%;padding:11px;border-radius:12px;border:1px solid var(--panel-border);background:var(--panel-input-bg);color:var(--gold);font:inherit;font-weight:700;transition:border-color .25s,box-shadow .25s,background .25s}
+input::placeholder{color:var(--gold);opacity:.55;font-weight:600}
+input:hover,textarea:hover,select:hover{border-color:rgba(245,185,66,.7)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#f5b942;box-shadow:0 0 0 3px rgba(245,185,66,.15),0 0 20px rgba(245,185,66,.25);background:rgba(3,28,20,1)}
+
 .template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
-.template-option{background:var(--panel-input-bg);border:1px solid var(--panel-border);border-radius:12px;padding:15px 8px;color:var(--gold);font:inherit;cursor:pointer;text-align:center;transition:.3s}
+.template-option{background:var(--panel-input-bg);border:1px solid var(--panel-border);border-radius:16px;padding:18px 10px;color:var(--gold);font:inherit;cursor:pointer;text-align:center;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.template-option::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
+.template-option:hover::before{transform:translateX(120%)}
+.template-option:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(245,185,66,.3)}
 .template-option strong{display:block;font-size:15px;margin-bottom:5px}
 .template-option small{display:block;font-size:11px;opacity:.8}
-.template-option.active{background:var(--panel-border);color:#fff;border:2px solid #fff;box-shadow:0 0 20px var(--panel-border);transform:scale(1.03)}
+.template-option.active{background:var(--panel-border);color:#fff;border:2px solid #fff;transform:scale(1.04);box-shadow:0 0 0 2px #fff,0 0 24px var(--gold)}
+.template-option.active::after{content:"✓";position:absolute;top:8px;inset-inline-end:10px;width:22px;height:22px;border-radius:50%;background:#25d366;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);animation:popCheck .35s ease}
+@keyframes popCheck{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+
 .opt-group{display:flex;gap:8px;flex-wrap:wrap}
-.opt-btn{flex:1;min-width:90px;padding:10px 8px;background:var(--panel-input-bg);border:2px solid var(--panel-border);border-radius:9px;color:var(--gold);font-size:.88rem;font-weight:800;cursor:pointer;text-align:center}
+.opt-btn{flex:1;min-width:90px;padding:10px 8px;background:var(--panel-input-bg);border:2px solid var(--panel-border);border-radius:9px;color:var(--gold);font-size:.88rem;font-weight:800;cursor:pointer;text-align:center;transition:.25s}
 .opt-btn.active{background:var(--panel-border);color:#fff;border-color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.btn{padding:12px 20px;border:1px solid var(--panel-border);border-radius:10px;background:var(--panel-input-bg);color:var(--gold);font:inherit;font-weight:700;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+
+.btn{padding:12px 20px;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel-input-bg);color:var(--gold);font:inherit;font-weight:800;letter-spacing:.3px;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:hover{opacity:.95;transform:translateY(-2px);box-shadow:0 5px 15px var(--glow-color)}
-.btn-primary{background:var(--panel-border);color:#fff}
-.btn-whatsapp{background:#25d366;color:#fff;border-color:#25d366}
-.btn-preview-live{background:linear-gradient(135deg,#4b2e83,#2c1654);color:#f5b942;border-color:#f5b942}
+.btn-primary{background:linear-gradient(135deg,#f5b942 0%,#d8a531 100%);color:#02140e!important;font-weight:900;border:none;box-shadow:0 6px 20px rgba(245,185,66,.35)}
+.btn-primary:hover{box-shadow:0 10px 28px rgba(245,185,66,.55);transform:translateY(-3px) scale(1.02)}
+.btn-whatsapp{background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;border:none;box-shadow:0 6px 18px rgba(37,211,102,.35)}
+.btn-whatsapp:hover{box-shadow:0 10px 26px rgba(37,211,102,.55);transform:translateY(-3px) scale(1.02)}
+.btn-preview-live{background:transparent;color:#f5b942;border:2px solid #f5b942}
+.btn-preview-live:hover{background:#f5b942;color:#02140e;box-shadow:0 6px 20px rgba(245,185,66,.4)}
 .actions{display:flex;justify-content:center;gap:12px;margin-top:15px;flex-wrap:wrap}
+.actions .btn-primary{padding:14px 26px;font-size:16px}
+
 .history-panel{max-width:1050px;margin:30px auto 10px;padding:15px 22px;background:var(--panel-bg);border:1px dashed var(--panel-border);border-radius:14px}
 .history-panel h3{font-size:16px;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .history-search-input{max-width:300px;padding:6px 12px;border-radius:8px;font-size:13px}
 .history-list{display:flex;flex-direction:column;gap:10px;max-height:250px;overflow-y:auto;padding-bottom:5px}
-.history-chip{background:var(--panel-input-bg);border:1px solid var(--panel-border);color:var(--gold);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.history-chip:hover{background:var(--panel-border);color:#fff}
+.history-chip{background:var(--panel-input-bg);border:1px solid var(--panel-border);color:var(--gold);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:bold;cursor:pointer;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;transition:transform .25s,box-shadow .25s}
+.history-chip:hover{background:var(--panel-border);color:#fff;transform:translateX(-4px);box-shadow:0 6px 18px rgba(245,185,66,.3)}
 .theme-badge{padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;border:1px solid var(--panel-border);background:rgba(0,0,0,.3)}
+
 .stats-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:15px}
-.stats-card{background:var(--panel-input-bg);border:1px solid var(--panel-border);border-radius:12px;padding:15px;text-align:center}
+.stats-card{background:var(--panel-input-bg);border:1px solid var(--panel-border);border-radius:12px;padding:15px;text-align:center;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.stats-card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,transparent,#f5b942,transparent);opacity:.8}
+.stats-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(245,185,66,.25)}
 .stats-card h4{margin:0 0 5px;font-size:14px;color:var(--gold)}
-.stats-card .num{font-size:28px;font-weight:900;color:var(--gold)}
+.stats-card .num{font-size:34px;font-weight:900;color:var(--gold);letter-spacing:-1px;text-shadow:0 0 14px rgba(245,185,66,.4)}
 .stats-card small{display:block;font-size:12px;opacity:.8;margin-top:4px}
 .stats-card.sent{border-color:#25d366}
-.sync-box{background:rgba(37,211,102,.08);border:2px solid #25d366;border-radius:12px;padding:14px;margin:20px 0}
+.stats-card.sent::before{background:linear-gradient(90deg,transparent,#25d366,transparent)}
+.sync-box{background:linear-gradient(135deg,rgba(37,211,102,.10),rgba(37,211,102,.03));border:2px solid #25d366;border-radius:16px;padding:14px;margin:20px 0;box-shadow:0 8px 25px rgba(37,211,102,.12)}
 .sync-status{font-size:13px;font-weight:700;margin-top:8px}
+
 .preview-scroll{max-width:100%;overflow-x:auto;padding:8px 4px 20px}
-.certificate{width:1200px;height:850px;position:relative;margin:0 auto;padding:50px 70px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 15px 40px #0008}
+.certificate{width:1200px;height:900px;position:relative;margin:0 auto;padding:50px 70px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 15px 40px #0008}
 .designer-credits{position:absolute;bottom:16px;right:65px;font-size:14px;font-weight:800;letter-spacing:.5px;color:var(--credit-color);z-index:10;font-family:'Aref Ruqaa',serif;pointer-events:none}
 .theme-border-frame,.theme-line-1,.theme-line-2{position:absolute;pointer-events:none;display:block}
 .theme-border-frame{inset:12px;background:var(--box-bg-gradient);z-index:1}
@@ -86,7 +123,7 @@ input:focus,textarea:focus{outline:none;box-shadow:0 0 12px var(--glow-color)}
 .corner-ornament{position:absolute;border-style:solid;border-color:var(--corner-deep-color)!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));pointer-events:none}
 .layer-1{width:48px;height:48px}.layer-1.corner-tl{top:34px;right:34px;border-width:4px 4px 0 0}.layer-1.corner-tr{top:34px;left:34px;border-width:4px 0 0 4px}.layer-1.corner-bl{bottom:34px;right:34px;border-width:0 4px 4px 0}.layer-1.corner-br{bottom:34px;left:34px;border-width:0 0 4px 4px}
 .layer-2{width:34px;height:34px}.layer-2.corner-tl{top:41px;right:41px;border-width:1.5px 1.5px 0 0}.layer-2.corner-tr{top:41px;left:41px;border-width:1.5px 0 0 1.5px}.layer-2.corner-bl{bottom:41px;right:41px;border-width:0 1.5px 1.5px 0}.layer-2.corner-br{bottom:41px;left:41px;border-width:0 0 1.5px 1.5px}
-.layer-3{width:22px;height:22px}.layer-3.corner-tl{top:47px;right:47px;border-width:2.5px 2.5px 0 0}.layer-3.corner-tr{top:47px;left:47px;border-width:2.5px 0 0 2.5px}.layer-3.corner-bl{bottom:47px;right:47px;border-width:0 2.5px 2.5px 0}.layer-3.corner-br{bottom:47px;left:47px;border-width:0 0 2.5px 2.5px}
+.layer-3{width:22px;height:22px}.layer-3.corner-tl{top:47px;right:47px;border-width:2.5px 2.5px 0 0}.layer-3.corner-tr{top:47px;left:47px;border-width:2.5px 0 0 2.5px}.layer-3.corner-bl{bottom:47px;right:47px;border-width:0 2.5px 2.5px 0}.layer-3.corner-br{bottom:47px;left:47px;border-width:0 0 1.5px 1.5px}
 .corner-star{position:absolute;color:var(--corner-deep-color);font-size:13px;line-height:1;pointer-events:none}
 .corner-star.corner-tl{top:52px;right:52px}.corner-star.corner-tr{top:52px;left:52px}.corner-star.corner-bl{bottom:52px;right:52px}.corner-star.corner-br{bottom:52px;left:52px}
 .cert-teacher-green{--cert-gold:#f5b942;--cert-text:#f5b942;--cert-subtext:#b9e6d0;--credit-color:#b9e6d0;--logo-box-bg:#053b24;--logo-box-text:#f5b942;--logo-border:#f5b942;border:12px solid #f5b942;background:linear-gradient(135deg,#021c14 0%,#0a3928 48%,#01100b 100%)!important}
@@ -130,19 +167,24 @@ input:focus,textarea:focus{outline:none;box-shadow:0 0 12px var(--glow-color)}
 .achievement{display:inline-block;padding:12px 38px;border:3px double var(--cert-gold);border-radius:28px;color:var(--cert-text);font-size:24px;font-weight:900;position:relative}
 .reason-box{width:92%;max-width:880px;padding:12px 24px;border:2px solid var(--cert-gold);border-radius:12px;position:relative}
 .reason{margin:0;color:var(--cert-text);font-size:20px;font-weight:800}
-.cert-footer{display:grid;grid-template-columns:1fr auto 1fr;gap:25px;align-items:end;position:relative;padding-top:17px;border-top:1px solid var(--cert-gold)}
+.cert-footer{display:grid;grid-template-columns:1fr auto auto 1fr;gap:26px;align-items:end;position:relative;padding-top:17px;margin-bottom:20px;border-top:1px solid var(--cert-gold)}
 .signature-box{text-align:center;color:var(--cert-text);font-weight:bold}
 .signature-space{min-height:25px;color:var(--cert-subtext);font-weight:800;font-size:17px}
 .signature-line{width:190px;height:1.5px;margin:7px auto;background:var(--cert-gold)}
 .signature-label{color:var(--cert-text);font-size:17px;font-weight:900}
 .motto{padding:10px 22px;border-radius:30px;font-size:16px;font-weight:900;border:2px solid}
+
 #advWrap{display:none;max-width:1050px;margin:0 auto 24px}
 #advWrap .adv-inner{background:#fff;padding:16px;border-radius:14px;border:2px solid var(--panel-border)}
 #advCanvas{width:100%;height:auto;display:block;border:2px solid #d4af37;box-shadow:0 8px 25px rgba(0,0,0,.15)}
 #advStatus{text-align:center;font-size:13px;color:#047857;font-weight:700;padding:8px 0 0}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center;padding:20px}
-.modal-content{position:relative;max-width:95%;max-height:95vh;overflow:auto;border:3px solid var(--gold);border-radius:14px;background:#02140e;padding:10px}
-.close-modal-btn{position:absolute;top:15px;left:20px;background:#ff4d4d;color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:20px;font-weight:bold;cursor:pointer;z-index:1010;display:flex;align-items:center;justify-content:center}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-content{position:relative;max-width:95%;max-height:95vh;overflow:auto;border:3px solid var(--gold);border-radius:18px;background:#02140e;padding:10px;animation:popIn .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(245,185,66,.3)}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.close-modal-btn{position:absolute;top:15px;left:20px;background:#ff4d4d;color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:20px;font-weight:bold;cursor:pointer;z-index:1010;display:flex;align-items:center;justify-content:center;transition:transform .25s,background .25s}
+.close-modal-btn:hover{transform:rotate(90deg) scale(1.1);background:#ff2020}
+
 .archive-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:3000;align-items:center;justify-content:center;padding:20px}
 .archive-box{background:var(--panel-bg);border:2px solid var(--panel-border);border-radius:20px;width:100%;max-width:800px;max-height:85vh;overflow-y:auto;padding:25px;position:relative;color:var(--text-main)}
 .archive-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
@@ -150,27 +192,65 @@ input:focus,textarea:focus{outline:none;box-shadow:0 0 12px var(--glow-color)}
 .archive-table th{background:var(--panel-input-bg);color:var(--gold)}
 .pin-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center}
 .pin-box{background:#082d20;border:2px solid var(--gold);padding:30px;border-radius:16px;text-align:center;max-width:400px;width:90%}
-@media(max-width:700px){body{padding:10px}.section-nav{flex-direction:column}.form-row{flex-direction:column;gap:0}.panel{padding:14px}}
+
+#toastContainer{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:90%}
+.toast{background:linear-gradient(135deg,#082d20,#02140e);color:#f5b942;padding:14px 22px;border-radius:12px;border:2px solid #f5b942;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 20px rgba(245,185,66,.3);animation:toastIn .4s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:10px;pointer-events:auto;min-width:260px}
+.toast.success{border-color:#25d366;color:#25d366;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 20px rgba(37,211,102,.3)}
+.toast.error{border-color:#ff4d4d;color:#ff9b9b;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 20px rgba(255,77,77,.3)}
+.toast.info{border-color:#4b9cff;color:#a3d0ff}
+.toast.warning{border-color:#ffb84d;color:#ffd699}
+.toast-icon{font-size:20px;flex-shrink:0}
+.toast-body{flex:1;line-height:1.4}
+@keyframes toastIn{from{transform:translateY(-30px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastOut{from{transform:translateY(0);opacity:1}to{transform:translateY(-30px);opacity:0}}
+
+body.light-mode{background:linear-gradient(135deg,#f4f7f6 0%,#e8efec 100%);color:#0a3b28}
+body.light-mode .app-header{background:radial-gradient(circle at 50% 0%,rgba(245,185,66,.25),transparent 65%),linear-gradient(135deg,#fff 0%,#faf5e6 60%,#fff 100%);border-color:rgba(245,185,66,.6)}
+body.light-mode .app-header h1,body.light-mode .app-header p{color:#b8860b;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+body.light-mode .panel{background:#fff;border-color:#f5b942;box-shadow:0 12px 40px rgba(0,0,0,.08),0 0 0 1px rgba(245,185,66,.15)}
+body.light-mode input,body.light-mode textarea,body.light-mode select{background:#fafbfa;color:#0a3b28;border-color:#c9d6d0}
+body.light-mode label{color:#0a3b28}
+body.light-mode .dev-status-bar{background:linear-gradient(135deg,#fff,#faf5e6)}
+body.light-mode .nav-tab{background:#fff;color:#b8860b}
+body.light-mode .nav-tab.active{background:#f5b942;color:#fff}
+
+@media(max-width:700px){body{padding:10px}.section-nav{flex-direction:column}.form-row{flex-direction:column;gap:0}.panel{padding:14px}.app-header h1{font-size:32px}.app-header{padding:24px 14px 20px}}
+ /* ===== ختم الأكاديمية + تاريخ + رقم الشهادة في فوتر شهادة المعلمين ===== */
+.cert-footer-center{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;width:120px;flex-shrink:0}
+.stamp-holder{display:flex;align-items:center;justify-content:center}
+.cert-footer-center.no-stamp .stamp-holder{display:none}
+.stamp-caption{color:var(--cert-subtext);font-family:'Cairo',sans-serif;font-size:11px;font-weight:800;padding:2px 10px;border-top:1px solid var(--cert-gold);border-bottom:1px solid var(--cert-gold);background:rgba(0,0,0,.15);border-radius:6px;white-space:nowrap}
+.cert-footer-meta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;align-self:center}
+.footer-stamp-img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));pointer-events:none}
+.print-date{color:var(--cert-subtext);font-family:'Cairo',sans-serif;font-size:11px;font-weight:800;letter-spacing:.4px;padding:2px 10px;border-top:1px solid var(--cert-gold);border-bottom:1px solid var(--cert-gold);background:rgba(0,0,0,.15);border-radius:6px;white-space:nowrap}
+.cert-number{color:var(--cert-gold);font-family:'Cairo',monospace;font-size:10px;font-weight:900;letter-spacing:.8px;padding:2px 9px;border:1px dashed var(--cert-gold);border-radius:5px;background:rgba(0,0,0,.25);white-space:nowrap;direction:ltr;text-align:center;opacity:.9}
 </style>
 </head>
 <body>
+<div id="toastContainer"></div>
+
 <header class="app-header">
-<button class="mode-toggle-btn" onclick="toggleDarkMode()" id="modeToggleBtn">🌙</button>
-<h1>أكاديمية تبيان</h1><p>نظام إصدار شهادات التقدير والتفوق</p>
+<button class="mode-toggle-btn" onclick="toggleDarkMode()" id="modeToggleBtn">🌙 ليلي</button>
+<h1>أكاديمية تبيان</h1>
+<p>نظام إصدار شهادات التقدير والتفوق</p>
 </header>
+
 <div class="dev-status-bar">
 <div class="info-item"><span>💡</span><span>تطوير وإشراف:</span><span style="color:#f3d98b;font-family:'Aref Ruqaa',serif;font-size:18px;font-weight:700">م. مصطفى عنتر 👑</span></div>
 <div class="info-item"><div class="system-status-badge"><div class="pulsing-dot"></div><span>النظام مُفعل</span></div><span id="syncBadge" style="font-size:12px;background:rgba(37,211,102,.2);padding:3px 8px;border-radius:12px">☁️ متصل تلقائي</span></div>
 <div class="info-item"><span>📊 إجمالي الشهادات:</span><strong id="liveCertCount" style="font-size:16px">0</strong></div>
-<div class="info-item" style="gap:10px"><button class="dev-tools-btn" onclick="requestResetPin()" type="button">🗑️ مسح الأرشيف</button><a href="https://wa.me/201125001728" target="_blank" class="dev-phone">💬 واتساب المطور</a></div>
+<div class="info-item" style="gap:10px"><button class="dev-tools-btn" onclick="requestResetPin()" type="button">🗑️ مسح الأرشيف</button><button class="dev-tools-btn" onclick="resetAllFields()" type="button">🔄 إعادة تعيين</button><a href="https://wa.me/201125001728" target="_blank" class="dev-phone">💬 واتساب المطور</a></div>
 </div>
+
 <div class="section-nav">
-<button class="nav-tab active" id="tabStudents" onclick="switchSection('students')" type="button"> قسم الطلاب 🏆  </button>
-<button class="nav-tab" id="tabTeachers" onclick="switchSection('teachers')" type="button">👨‍🏫 قسم المعلمين  🔒</button>
+<button class="nav-tab active" id="tabStudents" onclick="switchSection('students')" type="button">قسم الطلاب 🏆</button>
+<button class="nav-tab" id="tabTeachers" onclick="switchSection('teachers')" type="button">👨‍🏫 قسم المعلمين 🔒</button>
+<button class="nav-tab" id="tabStats" onclick="openStatsPin()" type="button">📊 لوحة الإحصائيات 🔒</button>
 </div>
+
 <section id="teachersSection" class="panel hidden-section">
 <div class="progress-wrapper"><div class="progress-header-info"><span>✨ نسبة اكتمال بيانات الشهادة:</span><span class="progress-badge" id="teacherProgressText">0% (0 من 5)</span></div><div class="progress-container"><div class="progress-bar-fill" id="teacherProgressBar"></div></div></div>
-<h2> لوحة إصدار شهادات المعلمين </h2>
+<h2>لوحة إصدار شهادات المعلمين</h2>
 <div class="form-group"><label>اختر لون الشهادة الملكية</label><div class="template-grid">
 <button class="template-option active" onclick="setTeacherTheme('green',this)" type="button"><strong>◆ الأخضر الملكي الأنيق</strong></button>
 <button class="template-option" onclick="setTeacherTheme('navy',this)" type="button"><strong>❖ الكحلي الفاخر الماسي</strong></button>
@@ -179,25 +259,37 @@ input:focus,textarea:focus{outline:none;box-shadow:0 0 12px var(--glow-color)}
 <div class="form-row"><div class="form-group"><label for="teacherName">اسم المعلم / المعلمة</label><input id="teacherName" placeholder="اسم المعلم / المعلمة"></div><div class="form-group"><label for="teacherTitle">عنوان التقدير</label><input id="teacherTitle" placeholder="عنوان التقدير"></div></div>
 <div class="form-row"><div class="form-group"><label for="supervisorName">اسم المشرف</label><input id="supervisorName" placeholder="اسم المشرف"></div><div class="form-group"><label for="adminName">اعتماد الإدارة</label><input id="adminName" value="إدارة أكاديمية تبيان"></div></div>
 <div class="form-group"><label for="teacherReason">نص الشكر والدعاء</label><input id="teacherReason" placeholder="نص الدعاء"></div>
+<div class="form-row">
+<div class="form-group"><label for="teacherNameFontSize">حجم خط اسم المعلم</label><input type="number" id="teacherNameFontSize" value="52" min="24" max="90"></div>
+<div class="form-group"><label for="teacherTitleFontSize">حجم خط عنوان التكريم</label><input type="number" id="teacherTitleFontSize" value="42" min="18" max="60"></div>
+<div class="form-group"><label for="teacherDuaFontSize">حجم خط الدعاء</label><input type="number" id="teacherDuaFontSize" value="28" min="14" max="45"></div>
+</div>
 <div class="actions"><button class="btn btn-preview-live" onclick="openLivePreview()" type="button">🔍 معاينة الشاشة الكاملة</button><button class="btn btn-primary" onclick="downloadTeacherCert()" type="button">تحميل شهادة المعلم PNG</button><button class="btn btn-whatsapp" onclick="shareTeacherCertificateDirect()" type="button">مشاركة عبر واتساب 💬</button></div>
-<hr style="border-color:var(--panel-border);margin:30px 0;opacity:.3">
-<h2>📊 لوحة إشراف الإدارة  </h2>
-<p style="text-align:center;font-size:13px;opacity:.85">بتتحدث لوحدها كل 30 ثانية وانت فاتح الإشراف، من غير ما تدوس أي زرار.</p>
+</section>
+
+<section id="statsSection" class="panel hidden-section">
+<h2>📊 لوحة الإحصائيات - منفصلة</h2>
+<p style="text-align:center;font-size:13px;opacity:.85">بتتحدث لوحدها كل 30 ثانية وانت فاتح اللوحة، من غير ما تدوس أي زرار.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0">
+<button class="btn btn-primary" id="statsTabStudents" onclick="switchStatsTab('students')" type="button">🎓 إحصائيات شهادات الطلاب</button>
+<button class="btn" id="statsTabTeachers" onclick="switchStatsTab('teachers')" type="button">👨‍🏫 إحصائيات شهادات المعلمين</button>
+</div>
 <div class="sync-box">
-<h3 style="margin:0 0 8px;color:#25d366;font-size:15px">☁️ التجميعة التلقائية - مربوط بالشيت</h3>
-<p style="font-size:12px;margin:0;opacity:.85">المعلم بيبعت بس، والإدارة بتشوف التجميعة هنا تلقائي. اللينك متثبت جوة الكود، مش محتاج تكتبه كل مرة.</p>
+<h3 style="margin:0 0 8px;color:#25d366;font-size:15px" id="statsSyncTitle">☁️ التجميعة التلقائية - شيت الطلاب</h3>
+<p style="font-size:12px;margin:0;opacity:.85" id="statsSyncDesc">المعلم بيبعت بس، والإدارة بتشوف التجميعة هنا تلقائي.</p>
 <div id="syncStatus" class="sync-status">⏳ جاري جلب التجميعة...</div>
 <div style="font-size:11px;opacity:.7;margin-top:6px">آخر تحديث: <span id="lastSyncTime">—</span> | التحديث التلقائي: كل 30 ثانية</div>
 </div>
 <div class="stats-card-grid" id="statsGridContainer"></div>
 <div style="margin-top:20px">
-<div class="form-row"><div class="form-group"><label for="supFilterTeacher">فلتر: اعرض شهادات معلم معين</label><select id="supFilterTeacher" onchange="renderSupervisorStats()"><option value="all">الكل - كل المعلمين</option></select></div><div class="form-group"><label for="supSearch">بحث باسم الطالب</label><input id="supSearch" placeholder="ابحث باسم الطالب..." oninput="renderSupervisorStats()"></div></div>
-<div style="overflow-x:auto"><table class="archive-table"><thead><tr><th>المعلم اللي بعت</th><th>الطالب</th><th>عنوان التكريم</th><th>القالب</th><th>التاريخ</th></tr></thead><tbody id="supDetailBody"></tbody></table></div>
+<div class="form-row"><div class="form-group"><label for="supFilterTeacher" id="supFilterLabel">فلتر: اعرض شهادات معلم معين</label><select id="supFilterTeacher" onchange="renderSupervisorStats()"><option value="all">الكل - كل المعلمين</option></select></div><div class="form-group"><label for="supSearch" id="supSearchLabel">بحث باسم الطالب</label><input id="supSearch" placeholder="ابحث باسم الطالب..." oninput="renderSupervisorStats()"></div></div>
+<div style="overflow-x:auto"><table class="archive-table"><thead><tr id="supTableHead"><th>المعلم اللي بعت</th><th>الطالب</th><th>عنوان التكريم</th><th>القالب</th><th>التاريخ</th></tr></thead><tbody id="supDetailBody"></tbody></table></div>
 </div>
 </section>
+
 <section id="studentsSection" class="panel">
 <div class="progress-wrapper"><div class="progress-header-info"><span>✨ نسبة اكتمال بيانات الشهادة:</span><span class="progress-badge" id="studentProgressText">0% (0 من 4)</span></div><div class="progress-container"><div class="progress-bar-fill" id="studentProgressBar"></div></div></div>
-<h2>🎓 لوحة إصدار شهادات الطلاب  </h2>
+<h2>🎓 لوحة إصدار شهادات الطلاب</h2>
 <div class="presets-box"><span style="font-size:13px;font-weight:bold;width:100%;margin-bottom:6px">⚡ نماذج جاهزة:</span>
 <button class="preset-chip" type="button" onclick="applyPreset('juz')">1- إنجاز جزء معين من القرآن</button>
 <button class="preset-chip" type="button" onclick="applyPreset('excellence')">2- تفاعل مستمر وتفوق فى الحلقات</button>
@@ -226,6 +318,7 @@ input:focus,textarea:focus{outline:none;box-shadow:0 0 12px var(--glow-color)}
 </div>
 <div class="actions"><button class="btn btn-preview-live" onclick="openLivePreview()" type="button">🔍 معاينة الشاشة الكاملة</button><button class="btn btn-primary" onclick="downloadStudentCert()" type="button">تحميل شهادة الطالب PNG</button><button class="btn btn-whatsapp" onclick="shareStudentCertificateDirect()" type="button">مشاركة عبر واتساب 💬</button></div>
 </section>
+
 <h2 id="previewTitle" style="text-align:center;color:var(--gold)">معاينة الشهادة المتقدمة</h2>
 <div class="preview-scroll" id="classicWrap" style="display:none">
 <div id="certificate" class="certificate cert-teacher-green">
@@ -233,8 +326,13 @@ input:focus,textarea:focus{outline:none;box-shadow:0 0 12px var(--glow-color)}
 <div id="bgOrnamentContainer" class="bg-ornament-teacher"><img id="ornamentImg" src="ornament.png" alt=""></div>
 <header class="cert-header"><div><div class="academy-title">أكاديمية تبيان</div><span class="academy-subtitle">للقرآن الكريم والعلوم الشرعية</span></div><div id="certTitle" class="cert-title"></div><div class="logo-box"><div class="logo-circle"><img src="logo.png" alt=""></div><span class="logo-name">أكاديمية تبيان</span></div></header>
 <main class="cert-body"><p class="praise" id="dispPraise">بكل فخر واعتزاز، تمنح إدارة الأكاديمية هذه الشهادة إلى</p><div class="person-panel"><span style="font-size:20px">❖</span><p id="dispName" class="person-name">اسم المعلم</p><span style="font-size:20px">❖</span></div><div><span class="achievement-caption" id="dispCaption">عنوان التكريم:</span><div id="dispAchievement" class="achievement">عنوان التكريم</div></div><div class="reason-box"><p id="dispReason" class="reason">نص الدعاء</p></div></main>
-<footer class="cert-footer"><div class="signature-box"><div class="signature-space" id="dispLabelLeft">اعتماد المشرف</div><div class="signature-line"></div><div class="signature-label" id="dispSigLeft">اسم المشرف</div></div><div class="motto">✦ وتم هذا بفضل الله وتوفيقه ✦</div><div class="signature-box"><div class="signature-space">اعتماد الإدارة</div><div class="signature-line"></div><div class="signature-label" id="dispSigRight">إدارة أكاديمية تبيان</div></div></footer>
-<div class="designer-credits">Designed & Developed by The electronic software system </div>
+<footer class="cert-footer">
+<div class="signature-box"><div class="signature-space" id="dispLabelLeft">اعتماد المشرف</div><div class="signature-line"></div><div class="signature-label" id="dispSigLeft">اسم المشرف</div></div>
+<div class="cert-footer-meta"><div class="print-date" id="dispPrintDate">—</div><div class="cert-number" id="dispCertNumber">—</div></div>
+<div class="cert-footer-center"><div class="stamp-holder"><img src="khetm.png" alt="" class="footer-stamp-img" onerror="this.closest('.cert-footer-center').classList.add('no-stamp')"></div><div class="stamp-caption">ختم الأكاديمية</div></div>
+<div class="signature-box"><div class="signature-space">اعتماد الإدارة</div><div class="signature-line"></div><div class="signature-label" id="dispSigRight">إدارة أكاديمية تبيان</div></div>
+</footer>
+<div class="designer-credits">Designed & Developed by The electronic software system</div>
 </div>
 </div>
 <div id="advWrap" style="display:block"><div class="adv-inner"><canvas id="advCanvas" width="1536" height="1024"></canvas><div id="advStatus">جاري تحميل القالب...</div></div></div>
@@ -243,47 +341,135 @@ input:focus,textarea:focus{outline:none;box-shadow:0 0 12px var(--glow-color)}
 <div id="devResetPinModal" class="pin-modal"><div class="pin-box"><h3 style="color:var(--gold)">🔐 رمز المطور</h3><input type="password" id="devPinInput" placeholder="رمز المطور" style="text-align:center;font-size:20px;margin:15px 0"><div style="display:flex;gap:10px;justify-content:center"><button class="btn btn-primary" onclick="verifyDevResetPin()" type="button">تنفيذ المسح</button><button class="btn" onclick="closeDevResetModal()" type="button">إلغاء</button></div><p id="devPinError" style="color:#ffbaba"></p></div></div>
 <div id="livePreviewModal" class="modal-overlay"><div class="modal-content"><button class="close-modal-btn" onclick="closeLivePreview()" type="button">✕</button><div id="modalCertContainer"></div></div></div>
 <div id="pinModal" class="pin-modal"><div class="pin-box"><h3 style="color:var(--gold)">أدخل الرمز السري لقسم المعلمين والإشراف</h3><input type="password" id="pinInput" placeholder="الرمز" style="text-align:center;font-size:20px;margin:15px 0"><div style="display:flex;gap:10px;justify-content:center"><button class="btn btn-primary" onclick="verifyPin()" type="button">دخول</button><button class="btn" onclick="closePinModal()" type="button">إلغاء</button></div><p id="pinError" style="color:#ffbaba"></p></div></div>
+<div id="statsPinModal" class="pin-modal"><div class="pin-box"><h3 style="color:var(--gold)">أدخل الرمز السري للوحة الإحصائيات</h3><input type="password" id="statsPinInput" placeholder="الرمز" style="text-align:center;font-size:20px;margin:15px 0"><div style="display:flex;gap:10px;justify-content:center"><button class="btn btn-primary" onclick="verifyStatsPin()" type="button">دخول</button><button class="btn" onclick="closeStatsPinModal()" type="button">إلغاء</button></div><p id="statsPinError" style="color:#ffbaba"></p></div></div>
+
 <script>
+// ===== [1] الإعدادات الأساسية =====
 const SYNC_URL = "https://script.google.com/macros/s/AKfycbx4gSEXvO9QySxEZfOYPDLQSJK3f5vLMyrPeUyzNgqfgPVeEKY_1m_ei_2x851P4sE/exec";
-let currentMode='students',isTeacherUnlocked=false,currentThemeClass='cert-teacher-green',currentTeacherTheme='cert-teacher-green';
-let studentKind='adv',advTemplateFile='template_green.png',syncTimer=null,isSyncing=false;
-const TEACHER_PIN="eng5",DEV_PIN="eng5",$=id=>document.getElementById(id);
+const SYNC_URL_STUDENTS = SYNC_URL;
+const SYNC_URL_TEACHERS = SYNC_URL;
+let currentMode='students',isTeacherUnlocked=false,isStatsUnlocked=false,currentThemeClass='cert-teacher-green',currentTeacherTheme='cert-teacher-green';
+let studentKind='adv',advTemplateFile='template_green.png',syncTimer=null,isSyncing=false,statsTab='students';
+const TEACHER_PIN="eng5",DEV_PIN="eng5",STATS_PIN="Tibyanadmin26",$=id=>document.getElementById(id);
 const themeNamesMap={'cert-teacher-green':'🌿 الأخضر الملكي','cert-teacher-navy':'⚓ الكحلي الفاخر','cert-teacher-maroon':'🍷 النبيتي العريق','template_green.png':'🎨 متقدم أخضر','template_teal.png':'🎨 متقدم تركواز','template_maroon.png':'🎨 متقدم عنابي','template_blue.png':'🎨 متقدم أزرق'};
 const MY_ARCHIVE_KEY='tbian_my_archive';
 const SHEET_CACHE_KEY='tbian_sheet_cache';
-function isSyncConfigured(){return SYNC_URL && SYNC_URL.startsWith('http') && !SYNC_URL.includes('حط_لينك');}
-function setSyncStatus(msg,ok=true){const el=$('syncStatus'); if(el){el.textContent=msg; el.style.color=ok?'#25d366':'#ff8080';} const badge=$('syncBadge'); if(badge){badge.textContent=isSyncConfigured()?'☁️ متصل تلقائي':'☁️ مش مربوط';}}
-function syncPush(item){ if(!isSyncConfigured()) return; try{ var blob = new Blob([JSON.stringify(item)], {type:'text/plain'}); if(navigator.sendBeacon && navigator.sendBeacon(SYNC_URL, blob)){ return; } }catch(e){} fetch(SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(item)}).catch(()=>{}); }
-async function syncPull(silent=false){
-  if(!isSyncConfigured()){ if(!silent) setSyncStatus('⚠️ لسه محطتش لينك الشيت في الكود',false); return; }
-  if(isSyncing) return; isSyncing=true;
-  if(!silent) setSyncStatus('⏳ جاري جلب التجميعة من الشيت...');
+const SHEET_CACHE_TEACHERS_KEY='tbian_sheet_cache_teachers';
+const DRAFT_KEY='tbian_draft_v1';
+
+// ===== [2] نظام Toast الجديد =====
+function showToast(message, type='info', duration=3500){
+  const container=document.getElementById('toastContainer');
+  if(!container) return;
+  const icons={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};
+  const toast=document.createElement('div');
+  toast.className='toast '+type;
+  toast.innerHTML=`<span class="toast-icon">${icons[type]||'ℹ️'}</span><span class="toast-body">${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(()=>{toast.style.animation='toastOut .35s ease forwards';setTimeout(()=>toast.remove(),380);},duration);
+}
+
+// ===== [3] حفظ واسترجاع Draft =====
+function saveDraft(){
+  const draft={};
+  ['studentName','studentAchievement','studentTeacher','studentReason','teacherName','teacherTitle','supervisorName','teacherReason','adminName','studentGender','teacherRole'].forEach(id=>{const el=$(id);if(el)draft[id]=el.value;});
+  draft.advTemplateFile=advTemplateFile;
+  draft.currentTeacherTheme=currentTeacherTheme;
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));}catch(e){}
+}
+function loadDraft(){
   try{
-    const res=await fetch(SYNC_URL);
+    const draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');
+    Object.keys(draft).forEach(k=>{
+      if(k==='advTemplateFile'){advTemplateFile=draft[k]||advTemplateFile;return;}
+      if(k==='currentTeacherTheme'){currentTeacherTheme=draft[k]||currentTeacherTheme;return;}
+      const el=$(k);if(el&&draft[k])el.value=draft[k];
+    });
+  }catch(e){}
+}
+
+// ===== [4] إعادة تعيين الحقول =====
+function resetAllFields(){
+  ['studentName','studentAchievement','studentTeacher','studentReason','teacherName','teacherTitle','supervisorName','teacherReason'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  const adminEl=$('adminName');if(adminEl)adminEl.value='إدارة أكاديمية تبيان';
+  updateStudentPreview();updateTeacherPreview();advDraw();updateProgress();
+  showToast('تم إعادة تعيين الحقول بنجاح','success');
+}
+
+// ===== [5] المزامنة مع Google Sheets =====
+function getSender(it){return it.supervisor||it.teacher||'غير محدد';}
+function isSyncConfigured(url){return url&&url.startsWith('http')&&!url.includes('حط_لينك');}
+function setSyncStatus(msg,ok=true){const el=$('syncStatus');if(el){el.textContent=msg;el.style.color=ok?'#25d366':'#ff8080';}const badge=$('syncBadge');if(badge){badge.textContent=isSyncConfigured(SYNC_URL_STUDENTS)?'☁️ متصل تلقائي':'☁️ مش مربوط';}}
+function syncPush(item){
+  const payload=Object.assign({},item);
+  if(!payload.supervisor&&payload.teacher)payload.supervisor=payload.teacher;
+  if(!payload.teacher&&payload.supervisor)payload.teacher=payload.supervisor;
+  const url=SYNC_URL;
+  if(!isSyncConfigured(url))return;
+  try{var blob=new Blob([JSON.stringify(payload)],{type:'text/plain'});if(navigator.sendBeacon&&navigator.sendBeacon(url,blob)){return;}}catch(e){}
+  fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}).catch(()=>{});
+}
+async function syncPull(silent=false){
+  const url=SYNC_URL+'?type='+statsTab;
+  const cacheKey=statsTab==='teachers'?SHEET_CACHE_TEACHERS_KEY:SHEET_CACHE_KEY;
+  if(!isSyncConfigured(SYNC_URL)){if(!silent)setSyncStatus('⚠️ لسه محطتش لينك الشيت ده في الكود',false);return;}
+  if(isSyncing)return;isSyncing=true;
+  if(!silent)setSyncStatus('⏳ جاري جلب التجميعة من الشيت...');
+  try{
+    const res=await fetch(url);
     const data=await res.json();
     if(Array.isArray(data)){
-      localStorage.setItem(SHEET_CACHE_KEY, JSON.stringify(data));
+      const normalized=data.map(it=>Object.assign({},it,{supervisor:getSender(it),teacher:getSender(it)}));
+      localStorage.setItem(cacheKey,JSON.stringify(normalized));
       renderSupervisorStats();
       const t=new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-      if($('lastSyncTime')) $('lastSyncTime').textContent=t;
-      setSyncStatus(`✅ التجميعة محدثة تلقائي - إجمالي عند الإدارة: ${data.length} شهادة`);
+      if($('lastSyncTime'))$('lastSyncTime').textContent=t;
+      setSyncStatus(`✅ التجميعة محدثة تلقائي - إجمالي: ${normalized.length} شهادة`);
+      if($('liveCertCount'))$('liveCertCount').textContent=normalized.length;
     }
-  }catch(e){ setSyncStatus('❌ مش قادر أوصل للشيت - اتأكد إن اللينك صح وإن الـ Deploy معمول Anyone.',false); }
+  }catch(e){setSyncStatus('❌ مش قادر أوصل للشيت - اتأكد إن اللينك صح وإن الـ Deploy معمول Anyone.',false);}
   isSyncing=false;
 }
-function startAutoSync(){ stopAutoSync(); if(!isSyncConfigured()){ setSyncStatus('⚠️ حط لينك الشيت في الكود في سطر SYNC_URL',false); return; } syncPull(); syncTimer=setInterval(()=>{ if(currentMode==='teachers') syncPull(true); },30000); }
-function stopAutoSync(){ if(syncTimer){clearInterval(syncTimer); syncTimer=null;} }
-function syncDashboardColors(themeName){ const root=document.documentElement,isLight=document.body.classList.contains('light-mode'); if(themeName.includes('teacher-green')){root.style.setProperty('--gold',isLight?'#055231':'#f5b942');root.style.setProperty('--panel-bg',isLight?'rgba(235,245,240,.95)':'rgba(2,28,20,.85)');root.style.setProperty('--panel-border','#055231');root.style.setProperty('--panel-input-bg',isLight?'#fff':'rgba(5,59,36,.9)');root.style.setProperty('--glow-color','rgba(5,82,49,.25)');root.style.setProperty('--btn-text-color','#fff');} else if(themeName.includes('teacher-navy')){root.style.setProperty('--gold',isLight?'#0e2242':'#f5b942');root.style.setProperty('--panel-bg',isLight?'rgba(235,240,250,.95)':'rgba(10,24,48,.85)');root.style.setProperty('--panel-border','#0e2242');root.style.setProperty('--panel-input-bg',isLight?'#fff':'rgba(14,34,66,.9)');root.style.setProperty('--glow-color','rgba(14,34,66,.25)');root.style.setProperty('--btn-text-color','#fff');} else if(themeName.includes('teacher-maroon')){root.style.setProperty('--gold',isLight?'#471927':'#f5b942');root.style.setProperty('--panel-bg',isLight?'rgba(250,238,242,.95)':'rgba(50,19,29,.85)');root.style.setProperty('--panel-border','#471927');root.style.setProperty('--panel-input-bg',isLight?'#fff':'rgba(71,25,39,.9)');root.style.setProperty('--glow-color','rgba(71,25,39,.30)');root.style.setProperty('--btn-text-color','#fff');} }
-function syncAdvDashboard(file){ const root=document.documentElement,isLight=document.body.classList.contains('light-mode'); if(file==='template_green.png'){root.style.setProperty('--gold',isLight?'#055231':'#f5b942');root.style.setProperty('--panel-bg',isLight?'rgba(235,245,240,.95)':'rgba(8,45,32,.85)');root.style.setProperty('--panel-border','#055231');root.style.setProperty('--panel-input-bg',isLight?'#ffffff':'rgba(3,28,20,.9)');root.style.setProperty('--glow-color','rgba(5,82,49,.25)');} else if(file==='template_teal.png'){root.style.setProperty('--gold',isLight?'#0f4c47':'#f1c982');root.style.setProperty('--panel-bg',isLight?'rgba(224,242,241,.95)':'rgba(4,47,46,.88)');root.style.setProperty('--panel-border','#0f4c47');root.style.setProperty('--panel-input-bg',isLight?'#ffffff':'rgba(3,30,29,.9)');root.style.setProperty('--glow-color','rgba(15,76,71,.30)');} else if(file==='template_maroon.png'){root.style.setProperty('--gold',isLight?'#601010':'#f1c982');root.style.setProperty('--panel-bg',isLight?'rgba(252,232,230,.95)':'rgba(58,5,5,.88)');root.style.setProperty('--panel-border','#8c3b52');root.style.setProperty('--panel-input-bg',isLight?'#ffffff':'rgba(35,3,3,.9)');root.style.setProperty('--glow-color','rgba(140,59,82,.30)');} else if(file==='template_blue.png'){root.style.setProperty('--gold',isLight?'#1e293b':'#dbeafe');root.style.setProperty('--panel-bg',isLight?'rgba(232,240,254,.95)':'rgba(15,23,42,.88)');root.style.setProperty('--panel-border','#1e293b');root.style.setProperty('--panel-input-bg',isLight?'#ffffff':'rgba(10,18,35,.9)');root.style.setProperty('--glow-color','rgba(30,41,59,.30)');} root.style.setProperty('--btn-text-color','#ffffff'); }
-function toggleDarkMode(){document.body.classList.toggle('light-mode');$('modeToggleBtn').textContent=document.body.classList.contains('light-mode')?'☀️':'🌙';if(currentMode==='teachers')syncDashboardColors(currentThemeClass);else syncAdvDashboard(advTemplateFile);}
-function applyPreset(type){ if(type==='juz'){$('studentAchievement').value='لإنجازه المتميز في حفظ جزء معين من القرآن الكريم';$('studentReason').value='سائلين المولى عز وجل أن يجعله من أهل القرآن وخاصته العاملين به';} if(type==='excellence'){$('studentAchievement').value='لتفاعله المستمر وتفوقه الملحوظ داخل الحلقات';$('studentReason').value='مع تمنياتنا له بدوام التوفيق والنجاح في مسيرته القرآنية';} if(type==='ethics'){$('studentAchievement').value='لتجاوبه الرائع في الفقرات الجانبية والتزامه بالأخلاق الفاضلة';$('studentReason').value='بارك الله فيه وفي والديه وجعله قرة عين لهما';} updateStudentPreview();advDraw();updateProgress(); }
-function updateProgress(){ const inputs=currentMode==='students'?[$('studentName').value,$('studentAchievement').value,$('studentTeacher').value,$('studentReason').value]:[$('teacherName').value,$('teacherTitle').value,$('supervisorName').value,$('adminName').value,$('teacherReason').value]; const filled=inputs.filter(v=>v&&v.trim().length>0).length,pct=Math.round(filled/inputs.length*100); if(currentMode==='students'){if($('studentProgressBar'))$('studentProgressBar').style.width=pct+'%';if($('studentProgressText'))$('studentProgressText').textContent=pct===100?'✨ مكتمل 100%':pct+'% ('+filled+' من '+inputs.length+')';} else{if($('teacherProgressBar'))$('teacherProgressBar').style.width=pct+'%';if($('teacherProgressText'))$('teacherProgressText').textContent=pct===100?'✨ مكتمل 100%':pct+'% ('+filled+' من '+inputs.length+')';} }
+function startAutoSync(){stopAutoSync();syncPull();syncTimer=setInterval(()=>{syncPull(true);},30000);}
+function stopAutoSync(){if(syncTimer){clearInterval(syncTimer);syncTimer=null;}}
+
+// ===== [6] شاشة الإحصائيات =====
+function openStatsPin(){if(isStatsUnlocked){showStatsSection();return;}$('statsPinModal').style.display='flex';$('statsPinInput').value='';$('statsPinError').textContent='';}
+function closeStatsPinModal(){$('statsPinModal').style.display='none';$('statsPinInput').value='';}
+function verifyStatsPin(){if($('statsPinInput').value===STATS_PIN){isStatsUnlocked=true;closeStatsPinModal();showStatsSection();}else $('statsPinError').textContent='الرمز غير صحيح!';}
+function showStatsSection(){currentMode='stats';$('tabStudents').classList.remove('active');$('tabTeachers').classList.remove('active');$('tabStats').classList.add('active');$('studentsSection').classList.add('hidden-section');$('teachersSection').classList.add('hidden-section');$('statsSection').classList.remove('hidden-section');$('classicWrap').style.display='none';$('advWrap').style.display='none';$('previewTitle').textContent='لوحة الإحصائيات';renderSupervisorStats();startAutoSync();}
+function switchStatsTab(tab){statsTab=tab;$('statsTabStudents').className=tab==='students'?'btn btn-primary':'btn';$('statsTabTeachers').className=tab==='teachers'?'btn btn-primary':'btn';$('statsSyncTitle').textContent=tab==='students'?'☁️ التجميعة التلقائية - شيت الطلاب':'☁️ التجميعة التلقائية - شيت المعلمين (المشرفين)';$('statsSyncDesc').textContent=tab==='students'?'المعلم بيبعت بس، والإدارة بتشوف التجميعة هنا تلقائي.':'المشرف بيبعت شهادات المعلمين، وبتتسجل هنا لوحدها في شيت منفصل.';$('supFilterLabel').textContent=tab==='students'?'فلتر: اعرض شهادات معلم معين':'فلتر: اعرض شهادات مشرف معين';$('supSearchLabel').textContent=tab==='students'?'بحث باسم الطالب':'بحث باسم المعلم';$('supSearch').placeholder=tab==='students'?'ابحث باسم الطالب...':'ابحث باسم المعلم...';$('supTableHead').innerHTML=tab==='students'?'<th>المعلم اللي بعت</th><th>الطالب</th><th>عنوان التكريم</th><th>القالب</th><th>التاريخ</th>':'<th>المشرف اللي بعت</th><th>المعلم</th><th>عنوان التكريم</th><th>القالب</th><th>التاريخ</th>';renderSupervisorStats();syncPull();}
+
+// ===== [7] ألوان الداشبورد =====
+function syncDashboardColors(themeName){const root=document.documentElement,isLight=document.body.classList.contains('light-mode');if(themeName.includes('teacher-green')){root.style.setProperty('--gold',isLight?'#055231':'#f5b942');root.style.setProperty('--panel-bg',isLight?'rgba(235,245,240,.95)':'rgba(2,28,20,.85)');root.style.setProperty('--panel-border','#055231');root.style.setProperty('--panel-input-bg',isLight?'#fff':'rgba(5,59,36,.9)');root.style.setProperty('--glow-color','rgba(5,82,49,.25)');root.style.setProperty('--btn-text-color','#fff');}else if(themeName.includes('teacher-navy')){root.style.setProperty('--gold',isLight?'#0e2242':'#f5b942');root.style.setProperty('--panel-bg',isLight?'rgba(235,240,250,.95)':'rgba(10,24,48,.85)');root.style.setProperty('--panel-border','#0e2242');root.style.setProperty('--panel-input-bg',isLight?'#fff':'rgba(14,34,66,.9)');root.style.setProperty('--glow-color','rgba(14,34,66,.25)');root.style.setProperty('--btn-text-color','#fff');}else if(themeName.includes('teacher-maroon')){root.style.setProperty('--gold',isLight?'#471927':'#f5b942');root.style.setProperty('--panel-bg',isLight?'rgba(250,238,242,.95)':'rgba(50,19,29,.85)');root.style.setProperty('--panel-border','#471927');root.style.setProperty('--panel-input-bg',isLight?'#fff':'rgba(71,25,39,.9)');root.style.setProperty('--glow-color','rgba(71,25,39,.30)');root.style.setProperty('--btn-text-color','#fff');}}
+function syncAdvDashboard(file){const root=document.documentElement,isLight=document.body.classList.contains('light-mode');if(file==='template_green.png'){root.style.setProperty('--gold',isLight?'#055231':'#f5b942');root.style.setProperty('--panel-bg',isLight?'rgba(235,245,240,.95)':'rgba(8,45,32,.85)');root.style.setProperty('--panel-border','#055231');root.style.setProperty('--panel-input-bg',isLight?'#ffffff':'rgba(3,28,20,.9)');root.style.setProperty('--glow-color','rgba(5,82,49,.25)');}else if(file==='template_teal.png'){root.style.setProperty('--gold',isLight?'#0f4c47':'#f1c982');root.style.setProperty('--panel-bg',isLight?'rgba(224,242,241,.95)':'rgba(4,47,46,.88)');root.style.setProperty('--panel-border','#0f4c47');root.style.setProperty('--panel-input-bg',isLight?'#ffffff':'rgba(3,30,29,.9)');root.style.setProperty('--glow-color','rgba(15,76,71,.30)');}else if(file==='template_maroon.png'){root.style.setProperty('--gold',isLight?'#601010':'#f1c982');root.style.setProperty('--panel-bg',isLight?'rgba(252,232,230,.95)':'rgba(58,5,5,.88)');root.style.setProperty('--panel-border','#8c3b52');root.style.setProperty('--panel-input-bg',isLight?'#ffffff':'rgba(35,3,3,.9)');root.style.setProperty('--glow-color','rgba(140,59,82,.30)');}else if(file==='template_blue.png'){root.style.setProperty('--gold',isLight?'#1e293b':'#dbeafe');root.style.setProperty('--panel-bg',isLight?'rgba(232,240,254,.95)':'rgba(15,23,42,.88)');root.style.setProperty('--panel-border','#1e293b');root.style.setProperty('--panel-input-bg',isLight?'#ffffff':'rgba(10,18,35,.9)');root.style.setProperty('--glow-color','rgba(30,41,59,.30)');}root.style.setProperty('--btn-text-color','#ffffff');}
+
+// ===== [8] الوضع الليلي =====
+function toggleDarkMode(){document.body.classList.toggle('light-mode');const isLight=document.body.classList.contains('light-mode');$('modeToggleBtn').textContent=isLight?'☀️ نهاري':'🌙 ليلي';if(currentMode==='teachers')syncDashboardColors(currentThemeClass);else syncAdvDashboard(advTemplateFile);saveDraft();}
+
+// ===== [9] النماذج الجاهزة =====
+function applyPreset(type){
+  if(type==='juz'){$('studentAchievement').value='لإنجازه المتميز في حفظ جزء معين من القرآن الكريم';$('studentReason').value='سائلين المولى عز وجل أن يجعله من أهل القرآن وخاصته العاملين به';}
+  if(type==='excellence'){$('studentAchievement').value='لتفاعله المستمر وتفوقه الملحوظ داخل الحلقات';$('studentReason').value='مع تمنياتنا له بدوام التوفيق والنجاح في مسيرته القرآنية';}
+  if(type==='ethics'){$('studentAchievement').value='لتجاوبه الرائع في الفقرات الجانبية والتزامه بالأخلاق الفاضلة';$('studentReason').value='بارك الله فيه وفي والديه وجعله قرة عين لهما';}
+  updateStudentPreview();advDraw();updateProgress();saveDraft();
+}
+
+// ===== [10] شريط التقدم =====
+function updateProgress(){
+  const inputs=currentMode==='students'?[$('studentName').value,$('studentAchievement').value,$('studentTeacher').value,$('studentReason').value]:[$('teacherName').value,$('teacherTitle').value,$('supervisorName').value,$('adminName').value,$('teacherReason').value];
+  const filled=inputs.filter(v=>v&&v.trim().length>0).length,pct=Math.round(filled/inputs.length*100);
+  if(currentMode==='students'){if($('studentProgressBar'))$('studentProgressBar').style.width=pct+'%';if($('studentProgressText'))$('studentProgressText').textContent=pct===100?'✨ مكتمل 100%':pct+'% ('+filled+' من '+inputs.length+')';}
+  else{if($('teacherProgressBar'))$('teacherProgressBar').style.width=pct+'%';if($('teacherProgressText'))$('teacherProgressText').textContent=pct===100?'✨ مكتمل 100%':pct+'% ('+filled+' من '+inputs.length+')';}
+}
+
+// ===== [11] الأرشيف =====
 function saveToMasterArchive(name,mode,theme){
   let archive=JSON.parse(localStorage.getItem(MY_ARCHIVE_KEY)||'[]');
   const now=new Date(),dateStr=now.toLocaleDateString('ar-EG')+' | '+now.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
-  const teacherOrSup=(mode==='students'||mode==='adv')?($('studentTeacher').value.trim()||'غير محدد'):($('supervisorName').value.trim()||'غير محدد');
+  const sender=(mode==='students'||mode==='adv')?($('studentTeacher').value.trim()||'غير محدد'):($('supervisorName').value.trim()||'غير محدد');
   const achievement=(mode==='adv')?$('studentAchievement').value.trim():(mode==='teachers'?$('teacherTitle').value.trim():'');
-  const item={name,mode,theme,date:dateStr,teacher:teacherOrSup,achievement:achievement||'—',monthYear:(now.getMonth()+1)+'/'+now.getFullYear()};
+  const item={name,mode,theme,date:dateStr,supervisor:sender,teacher:sender,achievement:achievement||'—',monthYear:(now.getMonth()+1)+'/'+now.getFullYear(),certNumber:currentCertNumber||generateCertNumber()};
   archive.unshift(item);
   localStorage.setItem(MY_ARCHIVE_KEY,JSON.stringify(archive));
   renderHistory();
@@ -298,95 +484,113 @@ function renderHistory(filterQuery=''){
   container.innerHTML='';
   const filtered=filterQuery?archive.filter(i=>i.name.toLowerCase().includes(filterQuery)):archive.slice(0,10);
   if(filtered.length===0){container.innerHTML='<p style="text-align:center">لا توجد نتائج.</p>';return;}
-  filtered.forEach(item=>{const chip=document.createElement('div');chip.className='history-chip';chip.innerHTML=`<span>${item.mode==='teachers'?'👨‍🏫':'🎓'} <strong>${item.name}</strong></span><span class="theme-badge">🎨 ${themeNamesMap[item.theme]||'مخصص'}</span><span style="opacity:.85;font-size:12px">✍️ ${item.teacher}</span><span style="opacity:.75;font-size:11px">📅 ${item.date}</span>`;chip.onclick=()=>restoreFromArchive(item);container.appendChild(chip);});
+  filtered.forEach(item=>{const chip=document.createElement('div');chip.className='history-chip';chip.innerHTML=`<span>${item.mode==='teachers'?'👨‍🏫':'🎓'} <strong>${item.name}</strong></span><span style="font-family:monospace;font-size:11px;opacity:.85;direction:ltr">🔖 ${item.certNumber||'—'}</span><span class="theme-badge">🎨 ${themeNamesMap[item.theme]||'مخصص'}</span><span style="opacity:.85;font-size:12px">✍️ ${getSender(item)}</span><span style="opacity:.75;font-size:11px">📅 ${item.date}</span>`;chip.onclick=()=>restoreFromArchive(item);container.appendChild(chip);});
 }
-function getTrackedTeachers(){try{return JSON.parse(localStorage.getItem('tbian_tracked_teachers')||'[]');}catch(e){return [];}}
-function addTrackedTeacher(){ return; }
-function removeTrackedTeacher(name){ return; }
+// ===== [12] إحصائيات المشرفين =====
 function renderSupervisorStats(){
-  const archive = JSON.parse(localStorage.getItem('tbian_sheet_cache')||'[]');
-  const now = new Date(), cur = (now.getMonth()+1)+'/'+now.getFullYear();
-  let stats = {}, totalMonth = 0, totalAll = archive.length;
-
-  // حول الأرقام العربي ١٢٣ لانجليزي 123
-  function toEn(s){
-    return String(s||'').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim();
-  }
-
-  function getMonthYear(it){
-    let my = toEn(it.monthYear);
-    if(my && my.includes('/')) return my;
-    const s = toEn(it.date);
-    let m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
-    if(m) return parseInt(m[2]) + '/' + m[1];
-    m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-    if(m) return parseInt(m[2]) + '/' + m[3];
-    // لو معرفش يقرا التاريخ خالص، اعتبرها بتاعة الشهر ده، لأن النظام لسه بادئ
-    return cur;
-  }
-
-  archive.forEach(it=>{
-    const my = getMonthYear(it);
-    if(my===cur){ totalMonth++; const t = it.teacher || 'غير محدد'; stats[t] = (stats[t]||0)+1; }
-  });
-
-  let html = `<div class="stats-card"><h4>📊 إجمالي الشهادات من أول النظام</h4><div class="num">${totalAll}</div><small>كل الشهادات - من الشيت</small></div><div class="stats-card"><h4>📅 إجمالي شهادات الشهر ده</h4><div class="num">${totalMonth}</div><small>شهر ${cur}</small></div>`;
-
-  if(Object.keys(stats).length===0){
-    html += `<div class="stats-card"><h4>👨‍🏫 لسه مفيش معلمين بعتوا الشهر ده</h4><div class="num">0</div><small>أول ما معلم يبعت هيظهر هنا لوحده</small></div>`;
-  } else {
-    for(const [t,c] of Object.entries(stats)){
-      html += `<div class="stats-card sent"><h4>👨‍🏫 ${t}</h4><div class="num">${c}</div><small>شهادة هذا الشهر</small></div>`;
-    }
-  }
-
-  const c1 = $('statsGridContainer'); if(c1) c1.innerHTML = html;
-
-  const sel = $('supFilterTeacher');
-  if(sel){
-    const curVal = sel.value||'all';
-    const allTeachers = [...new Set(archive.map(x=>x.teacher||'غير محدد'))];
-    sel.innerHTML = '<option value="all">الكل - كل المعلمين</option>' + allTeachers.map(t=>`<option value="${t}">${t}</option>`).join('');
-    sel.value = allTeachers.includes(curVal) ? curVal : 'all';
-  }
-
-  const tbody = $('supDetailBody');
-  if(tbody){
-    tbody.innerHTML='';
-    const filterTeacher = $('supFilterTeacher') ? $('supFilterTeacher').value : 'all';
-    const q = $('supSearch') ? $('supSearch').value.trim().toLowerCase() : '';
-    let filtered = archive.filter(it=>{
-      if(filterTeacher!=='all' && it.teacher!==filterTeacher) return false;
-      if(q && !it.name.toLowerCase().includes(q)) return false;
-      return true;
-    });
-    if(filtered.length===0){ tbody.innerHTML='<tr><td colspan="5" style="padding:15px">لا توجد شهادات مطابقة.</td></tr>'; }
-    else filtered.slice(0,50).forEach(it=>{
-      const tr=document.createElement('tr');
-      tr.innerHTML=`<td style="font-weight:700">${it.teacher}</td><td style="font-weight:700;color:var(--gold)">${it.name}</td><td style="font-size:12px;max-width:220px">${it.achievement||'—'}</td><td><span class="theme-badge">${themeNamesMap[it.theme]||'مخصص'}</span></td><td style="font-size:11px">${it.date}</td>`;
-      tbody.appendChild(tr);
-    });
-  }
+  const cacheKey=statsTab==='teachers'?SHEET_CACHE_TEACHERS_KEY:SHEET_CACHE_KEY;
+  const archive=JSON.parse(localStorage.getItem(cacheKey)||'[]');
+  const now=new Date(),cur=(now.getMonth()+1)+'/'+now.getFullYear();
+  let stats={},totalMonth=0,totalAll=archive.length;
+  function toEn(s){return String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim();}
+  function getMonthYear(it){let my=toEn(it.monthYear);if(my&&my.includes('/'))return my;const s=toEn(it.date);let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return parseInt(m[2])+'/'+m[1];m=s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);if(m)return parseInt(m[2])+'/'+m[3];return cur;}
+  archive.forEach(it=>{const my=getMonthYear(it);if(my===cur){totalMonth++;const t=getSender(it);stats[t]=(stats[t]||0)+1;}});
+  let html=`<div class="stats-card"><h4>📊 إجمالي الشهادات من أول النظام</h4><div class="num">${totalAll}</div><small>${statsTab==='teachers'?'شهادات المعلمين - من شيت المعلمين':'شهادات الطلاب - من شيت الطلاب'}</small></div><div class="stats-card"><h4>📅 إجمالي شهادات الشهر ده</h4><div class="num">${totalMonth}</div><small>شهر ${cur}</small></div>`;
+  if(Object.keys(stats).length===0){html+=`<div class="stats-card"><h4>${statsTab==='teachers'?'👨‍🏫 لسه مفيش مشرفين بعتوا الشهر ده':'👨‍🏫 لسه مفيش معلمين بعتوا الشهر ده'}</h4><div class="num">0</div><small>أول ما حد يبعت هيظهر هنا لوحده</small></div>`;}
+  else{for(const [t,c] of Object.entries(stats)){html+=`<div class="stats-card sent"><h4>${statsTab==='teachers'?'👨‍🏫 مشرف: ':''}${t}</h4><div class="num">${c}</div><small>شهادة هذا الشهر</small></div>`;}}
+  const c1=$('statsGridContainer');if(c1)c1.innerHTML=html;
+  const sel=$('supFilterTeacher');
+  if(sel){const curVal=sel.value||'all';const allSenders=[...new Set(archive.map(x=>getSender(x)))];sel.innerHTML='<option value="all">الكل - كل المعلمين</option>'+allSenders.map(t=>`<option value="${t}">${t}</option>`).join('');sel.value=allSenders.includes(curVal)?curVal:'all';}
+  const tbody=$('supDetailBody');
+  if(tbody){tbody.innerHTML='';const filterTeacher=$('supFilterTeacher')?$('supFilterTeacher').value:'all';const q=$('supSearch')?$('supSearch').value.trim().toLowerCase():'';let filtered=archive.filter(it=>{if(filterTeacher!=='all'&&getSender(it)!==filterTeacher)return false;if(q&&!it.name.toLowerCase().includes(q))return false;return true;});if(filtered.length===0){tbody.innerHTML='<tr><td colspan="5" style="padding:15px">لا توجد شهادات مطابقة.</td></tr>';}else filtered.slice(0,50).forEach(it=>{const tr=document.createElement('tr');tr.innerHTML=`<td style="font-weight:700">${getSender(it)}</td><td style="font-weight:700;color:var(--gold)">${it.name}</td><td style="font-size:12px;max-width:220px">${it.achievement||'—'}</td><td><span class="theme-badge">${themeNamesMap[it.theme]||'مخصص'}</span></td><td style="font-size:11px">${it.date}</td>`;tbody.appendChild(tr);});}
 }
-function restoreFromArchive(item){ currentMode=item.mode; $('tabStudents').classList.toggle('active',currentMode!=='teachers'); $('tabTeachers').classList.toggle('active',currentMode==='teachers'); if(item.mode==='students'||item.mode==='adv'){ $('studentsSection').classList.remove('hidden-section');$('teachersSection').classList.add('hidden-section'); $('studentName').value=item.name; setStudentTemplate('adv',item.theme,null); updateStudentPreview(); }else{ $('studentsSection').classList.add('hidden-section');$('teachersSection').classList.remove('hidden-section'); currentTeacherTheme=item.theme;$('teacherName').value=item.name; currentThemeClass=item.theme;updateCertificateClasses();updateTeacherPreview(); $('bgOrnamentContainer').className='bg-ornament-teacher';$('ornamentImg').src='ornament.png';$('certTitle').style.backgroundImage='url("title-thanks.png")'; } updateProgress();closeArchiveModal(); }
-function renderArchiveTable(){ const archive=JSON.parse(localStorage.getItem(MY_ARCHIVE_KEY)||'[]'),tbody=$('archiveTableBody');tbody.innerHTML=''; if(archive.length===0){tbody.innerHTML='<tr><td colspan="6">لا توجد شهادات في أرشيف موبايلك.</td></tr>';return;} archive.forEach((item,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${i+1}</td><td style="font-weight:bold">${item.name}</td><td>${item.mode==='teachers'?'👨‍🏫 معلم':'🎓 طالب'}</td><td><span class="theme-badge">${themeNamesMap[item.theme]||'مخصص'}</span></td><td style="font-family:monospace">${item.date}</td><td><button class="btn btn-primary" style="padding:4px 10px;font-size:12px" onclick="restoreAndClose(${i})">استعراض</button></td>`;tbody.appendChild(tr);}); }
+
+// ===== [13] استعادة من الأرشيف =====
+function restoreFromArchive(item){
+  currentMode=item.mode;
+  $('tabStudents').classList.toggle('active',currentMode!=='teachers');
+  $('tabTeachers').classList.toggle('active',currentMode==='teachers');
+  if(item.mode==='students'||item.mode==='adv'){
+    $('studentsSection').classList.remove('hidden-section');$('teachersSection').classList.add('hidden-section');
+    $('studentName').value=item.name;setStudentTemplate('adv',item.theme,null);updateStudentPreview();
+  }else{
+    $('studentsSection').classList.add('hidden-section');$('teachersSection').classList.remove('hidden-section');
+    currentTeacherTheme=item.theme;$('teacherName').value=item.name;currentThemeClass=item.theme;updateCertificateClasses();updateTeacherPreview();
+    $('bgOrnamentContainer').className='bg-ornament-teacher';$('ornamentImg').src='ornament.png';$('certTitle').style.backgroundImage='url("title-thanks.png")';
+  }
+  updateProgress();closeArchiveModal();
+}
+function renderArchiveTable(){
+  const archive=JSON.parse(localStorage.getItem(MY_ARCHIVE_KEY)||'[]'),tbody=$('archiveTableBody');tbody.innerHTML='';
+  if(archive.length===0){tbody.innerHTML='<tr><td colspan="6">لا توجد شهادات في أرشيف موبايلك.</td></tr>';return;}
+  archive.forEach((item,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${i+1}</td><td style="font-weight:bold">${item.name}</td><td>${item.mode==='teachers'?'👨‍🏫 معلم':'🎓 طالب'}</td><td><span class="theme-badge">${themeNamesMap[item.theme]||'مخصص'}</span></td><td style="font-family:monospace">${item.date}</td><td><button class="btn btn-primary" style="padding:4px 10px;font-size:12px" onclick="restoreAndClose(${i})">استعراض</button></td>`;tbody.appendChild(tr);});
+}
 function restoreAndClose(i){const a=JSON.parse(localStorage.getItem(MY_ARCHIVE_KEY)||'[]');if(a[i])restoreFromArchive(a[i]);}
 function openArchiveModal(){renderArchiveTable();$('archiveModal').style.display='flex';}
 function closeArchiveModal(){$('archiveModal').style.display='none';}
+
+// ===== [14] مسح الأرشيف =====
 function requestResetPin(){$('devResetPinModal').style.display='flex';$('devPinInput').value='';$('devPinError').textContent='';}
 function closeDevResetModal(){$('devResetPinModal').style.display='none';}
-function verifyDevResetPin(){if($('devPinInput').value===DEV_PIN){localStorage.removeItem(MY_ARCHIVE_KEY);localStorage.removeItem('tbian_master_archive_v3');renderHistory();closeDevResetModal();alert('تم مسح الأرشيف بتاع موبايلك بس، والإحصائيات من الشيت زي ما هي');}else $('devPinError').textContent='رمز المطور غير صحيح!';}
+function verifyDevResetPin(){if($('devPinInput').value===DEV_PIN){localStorage.removeItem(MY_ARCHIVE_KEY);localStorage.removeItem('tbian_master_archive_v3');renderHistory();closeDevResetModal();showToast('تم مسح الأرشيف بتاع موبايلك بس، والإحصائيات من الشيت زي ما هي','success');}else $('devPinError').textContent='رمز المطور غير صحيح!';}
+
+// ===== [15] التبديل بين الأقسام =====
 function updateCertificateClasses(){$('certificate').className=`certificate ${currentThemeClass}`;syncDashboardColors(currentThemeClass);}
-function switchSection(mode){ if(mode==='teachers'&&!isTeacherUnlocked){$('pinModal').style.display='flex';return;} currentMode=mode;$('tabStudents').classList.toggle('active',mode==='students');$('tabTeachers').classList.toggle('active',mode==='teachers'); if(mode==='students'){ stopAutoSync(); $('studentsSection').classList.remove('hidden-section');$('teachersSection').classList.add('hidden-section'); $('classicWrap').style.display='none';$('advWrap').style.display='block';$('previewTitle').textContent='معاينة الشهادة المتقدمة'; syncAdvDashboard(advTemplateFile);updateStudentPreview();advDraw(); }else{ $('studentsSection').classList.add('hidden-section');$('teachersSection').classList.remove('hidden-section'); currentThemeClass=currentTeacherTheme;updateCertificateClasses();updateTeacherPreview(); $('bgOrnamentContainer').className='bg-ornament-teacher';$('ornamentImg').src='ornament.png';$('certTitle').style.backgroundImage='url("title-thanks.png")'; $('classicWrap').style.display='block';$('advWrap').style.display='none';$('previewTitle').textContent='معاينة شهادة المعلم'; renderSupervisorStats(); startAutoSync(); } updateProgress(); }
+function switchSection(mode){
+  if(mode==='teachers'&&!isTeacherUnlocked){$('pinModal').style.display='flex';return;}
+  currentMode=mode;
+  $('tabStudents').classList.toggle('active',mode==='students');
+  $('tabTeachers').classList.toggle('active',mode==='teachers');
+  $('tabStats').classList.remove('active');
+  if(mode==='students'){
+    stopAutoSync();
+    $('studentsSection').classList.remove('hidden-section');$('teachersSection').classList.add('hidden-section');$('statsSection').classList.add('hidden-section');
+    $('classicWrap').style.display='none';$('advWrap').style.display='block';$('previewTitle').textContent='معاينة الشهادة المتقدمة';
+    syncAdvDashboard(advTemplateFile);updateStudentPreview();advDraw();
+  }else{
+    $('studentsSection').classList.add('hidden-section');$('teachersSection').classList.remove('hidden-section');$('statsSection').classList.add('hidden-section');
+    currentThemeClass=currentTeacherTheme;updateCertificateClasses();updateTeacherPreview();
+    $('bgOrnamentContainer').className='bg-ornament-teacher';$('ornamentImg').src='ornament.png';$('certTitle').style.backgroundImage='url("title-thanks.png")';
+    $('classicWrap').style.display='block';$('advWrap').style.display='none';$('previewTitle').textContent='معاينة شهادة المعلم';
+  }
+  updateProgress();
+}
 function verifyPin(){if($('pinInput').value===TEACHER_PIN){isTeacherUnlocked=true;$('pinModal').style.display='none';$('pinError').textContent='';switchSection('teachers');}else $('pinError').textContent='الرمز غير صحيح!';}
 function closePinModal(){$('pinModal').style.display='none';$('pinInput').value='';}
-function setTeacherTheme(color,btn){currentTeacherTheme='cert-teacher-'+color;currentThemeClass=currentTeacherTheme;updateCertificateClasses();document.querySelectorAll('#teachersSection .template-option').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');updateTeacherPreview();switchSection('teachers');}
-function setStudentTemplate(kind,theme,btn){ studentKind='adv';advTemplateFile=theme; document.querySelectorAll('#studentsSection .template-option').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); $('classicWrap').style.display='none';$('advWrap').style.display='block';$('previewTitle').textContent='معاينة الشهادة المتقدمة'; syncAdvDashboard(theme);changeAdvTemplate(theme);updateProgress(); }
-function updateTeacherPreview(){ $('dispPraise').textContent='بكل فخر واعتزاز، تمنح إدارة الأكاديمية هذه الشهادة إلى'; $('dispName').textContent=$('teacherName').value.trim()||'اسم المعلم / المعلمة'; $('dispCaption').textContent='عنوان التكريم:'; $('dispAchievement').textContent=$('teacherTitle').value.trim()||'عنوان التكريم'; $('dispReason').textContent=$('teacherReason').value.trim()||'نص الدعاء'; $('dispLabelLeft').textContent='اعتماد المشرف'; $('dispSigLeft').textContent=$('supervisorName').value.trim()||'اسم المشرف'; $('dispSigRight').textContent=$('adminName').value.trim()||'إدارة أكاديمية تبيان'; applyClassicFontSizes(); }
-function updateStudentPreview(){ $('dispPraise').textContent='بكل فخر واعتزاز، تمنح إدارة الأكاديمية هذه الشهادة إلى'; $('dispName').textContent=$('studentName').value.trim()||'اسم الطالب / الطالبة'; $('dispCaption').textContent='وذلك تقديرًا:'; $('dispAchievement').textContent=$('studentAchievement').value.trim()||'عنوان التكريم'; $('dispReason').textContent=$('studentReason').value.trim()||'نص الدعاء'; const role=$('teacherRole').value||'المعلمة'; $('dispLabelLeft').textContent='اعتماد '+role; $('dispSigLeft').textContent=$('studentTeacher').value.trim()||'اسم المعلم'; $('dispSigRight').textContent='إدارة أكاديمية تبيان'; applyClassicFontSizes(); }
-function applyClassicFontSizes(){ const nameSize=Math.max(24,Math.min(90,Number($('nameFontSize').value)||52)); const honorSize=Math.max(18,Math.min(60,Number($('honorFontSize').value)||42)); const duaSize=Math.max(14,Math.min(45,Number($('duaFontSize').value)||28)); if($('dispName')) $('dispName').style.fontSize=nameSize+'px'; if($('dispAchievement')) $('dispAchievement').style.fontSize=honorSize+'px'; if($('dispReason')) $('dispReason').style.fontSize=duaSize+'px'; }
-function openLivePreview(){ const container=$('modalCertContainer');container.innerHTML=''; if(currentMode==='students'){const c=$('advCanvas').cloneNode(true);c.style.width='100%';container.appendChild(c);} else{const clone=$('certificate').cloneNode(true);clone.style.transform='scale(.75)';clone.style.transformOrigin='center';container.appendChild(clone);} $('livePreviewModal').style.display='flex'; }
+function setTeacherTheme(color,btn){currentTeacherTheme='cert-teacher-'+color;currentThemeClass=currentTeacherTheme;updateCertificateClasses();document.querySelectorAll('#teachersSection .template-option').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');updateTeacherPreview();switchSection('teachers');saveDraft();}
+function setStudentTemplate(kind,theme,btn){studentKind='adv';advTemplateFile=theme;document.querySelectorAll('#studentsSection .template-option').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');$('classicWrap').style.display='none';$('advWrap').style.display='block';$('previewTitle').textContent='معاينة الشهادة المتقدمة';syncAdvDashboard(theme);changeAdvTemplate(theme);updateProgress();saveDraft();}
+/* ===== توليد رقم شهادة فريد ===== */
+function generateCertNumber(){
+  const year=new Date().getFullYear();
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code='';
+  for(let i=0;i<4;i++) code+=chars.charAt(Math.floor(Math.random()*chars.length));
+  return `TBY-${year}-${code}`;
+}
+let currentCertNumber=null;
+function getOrCreateCertNumber(reset=false){
+  if(reset||!currentCertNumber){currentCertNumber=generateCertNumber();}
+  return currentCertNumber;
+}
+/* ===== تحديث تاريخ الطباعة ===== */
+function updatePrintDate(){
+  const el=document.getElementById('dispPrintDate');
+  if(!el) return;
+  const now=new Date();
+  el.textContent=now.toLocaleDateString('ar-EG',{day:'2-digit',month:'long',year:'numeric'});
+}
+// ===== [16] تحديث معاينة المعلم =====
+function fillFooterMeta(){updatePrintDate();const e=document.getElementById('dispCertNumber');if(e)e.textContent=getOrCreateCertNumber();}
+function updateTeacherPreview(){fillFooterMeta();$('dispPraise').textContent='بكل فخر واعتزاز، تمنح إدارة الأكاديمية هذه الشهادة إلى';$('dispName').textContent=$('teacherName').value.trim()||'اسم المعلم / المعلمة';$('dispCaption').textContent='عنوان التكريم:';$('dispAchievement').textContent=$('teacherTitle').value.trim()||'عنوان التكريم';$('dispReason').textContent=$('teacherReason').value.trim()||'نص الدعاء';$('dispLabelLeft').textContent='اعتماد المشرف';$('dispSigLeft').textContent=$('supervisorName').value.trim()||'اسم المشرف';$('dispSigRight').textContent=$('adminName').value.trim()||'إدارة أكاديمية تبيان';applyTeacherFontSizes();}
+function updateStudentPreview(){fillFooterMeta();$('dispPraise').textContent='بكل فخر واعتزاز، تمنح إدارة الأكاديمية هذه الشهادة إلى';$('dispName').textContent=$('studentName').value.trim()||'اسم الطالب / الطالبة';$('dispCaption').textContent='وذلك تقديرًا:';$('dispAchievement').textContent=$('studentAchievement').value.trim()||'عنوان التكريم';$('dispReason').textContent=$('studentReason').value.trim()||'نص الدعاء';const role=$('teacherRole').value||'المعلمة';$('dispLabelLeft').textContent='اعتماد '+role;$('dispSigLeft').textContent=$('studentTeacher').value.trim()||'اسم المعلم';$('dispSigRight').textContent='إدارة أكاديمية تبيان';applyClassicFontSizes();}
+function applyTeacherFontSizes(){const nameSize=Math.max(24,Math.min(90,Number($('teacherNameFontSize').value)||52));const titleSize=Math.max(18,Math.min(60,Number($('teacherTitleFontSize').value)||42));const duaSize=Math.max(14,Math.min(45,Number($('teacherDuaFontSize').value)||28));if($('dispName'))$('dispName').style.fontSize=nameSize+'px';if($('dispAchievement'))$('dispAchievement').style.fontSize=titleSize+'px';if($('dispReason'))$('dispReason').style.fontSize=duaSize+'px';}
+function applyClassicFontSizes(){const nameSize=Math.max(24,Math.min(90,Number($('nameFontSize').value)||52));const honorSize=Math.max(18,Math.min(60,Number($('honorFontSize').value)||42));const duaSize=Math.max(14,Math.min(45,Number($('duaFontSize').value)||28));if($('dispName'))$('dispName').style.fontSize=nameSize+'px';if($('dispAchievement'))$('dispAchievement').style.fontSize=honorSize+'px';if($('dispReason'))$('dispReason').style.fontSize=duaSize+'px';}
+
+// ===== [17] معاينة الشاشة الكاملة =====
+function openLivePreview(){const container=$('modalCertContainer');container.innerHTML='';if(currentMode==='students'){const c=$('advCanvas').cloneNode(true);c.style.width='100%';container.appendChild(c);}else{const clone=$('certificate').cloneNode(true);clone.style.transform='scale(.75)';clone.style.transformOrigin='center';container.appendChild(clone);}$('livePreviewModal').style.display='flex';}
 function closeLivePreview(){$('livePreviewModal').style.display='none';}
+
+// ===== [18] Canvas الشهادة المتقدمة =====
 const advCanvas=$('advCanvas'),advCtx=advCanvas.getContext('2d');
 const advBg=new Image(),advStamp=new Image();
 let advBgLoaded=false,advStampLoaded=false,advFontsReady=false;
@@ -398,7 +602,7 @@ function advWrap(t,maxW){const words=t.trim().split(/\s+/).filter(Boolean),lines
 function advDrawLines(lines,x,y,lh){lines.forEach((l,i)=>advCtx.fillText(l,x,y+i*lh));}
 function advRounded(x,y,w,h,r){r=Math.min(r,w/2,h/2);advCtx.beginPath();advCtx.moveTo(x+r,y);advCtx.lineTo(x+w-r,y);advCtx.quadraticCurveTo(x+w,y,x+w,y+r);advCtx.lineTo(x+w,y+h-r);advCtx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);advCtx.lineTo(x+r,y+h);advCtx.quadraticCurveTo(x,y+h,x,y+h-r);advCtx.lineTo(x,y+r);advCtx.quadraticCurveTo(x,y,x+r,y);advCtx.closePath();}
 function advDraw(){
-  if(!advBgLoaded||!advFontsReady) return;
+  if(!advBgLoaded||!advFontsReady)return;
   const W=advCanvas.width,H=advCanvas.height,centerX=W*.525,theme=advGetTheme();
   advCtx.clearRect(0,0,W,H);advCtx.save();advCtx.direction="rtl";advCtx.textAlign="center";advCtx.textBaseline="middle";
   advCtx.drawImage(advBg,0,0,W,H);
@@ -409,9 +613,7 @@ function advDraw(){
   const introSize=advFit(intro,W*.54,H*.027,H*.015,"Cairo",800);
   advCtx.save();const ig=advCtx.createLinearGradient(0,H*(theme.introY-.02),0,H*(theme.introY+.02));ig.addColorStop(0,theme.introColor[0]);ig.addColorStop(.5,theme.introColor[1]);ig.addColorStop(1,theme.introColor[2]);advCtx.fillStyle=ig;advSetFont(introSize,"Cairo",800);advCtx.fillText(intro,centerX,H*theme.introY);advCtx.restore();
   const sName=$('studentName').value.trim()||"اسم الطالب / الطالبة";
-  const nameInput=Math.max(24,Math.min(90,Number($('nameFontSize').value)||52));
-  let nameSize=H*(nameInput/1000);
-  nameSize=advFit(sName,W*.42,nameSize,H*.035,"Cairo",900);
+  const nameInput=Math.max(24,Math.min(90,Number($('nameFontSize').value)||52));let nameSize=H*(nameInput/1000);nameSize=advFit(sName,W*.42,nameSize,H*.035,"Cairo",900);
   advCtx.save();const ng=advCtx.createLinearGradient(0,H*.43,0,H*.50);ng.addColorStop(0,"#b8860b");ng.addColorStop(.5,"#d4af37");ng.addColorStop(1,"#996515");advCtx.fillStyle=ng;advCtx.shadowColor="rgba(0,0,0,.25)";advCtx.shadowBlur=4;advCtx.shadowOffsetY=2;advSetFont(nameSize,"Cairo",900);advCtx.fillText(sName,centerX,H*.465);advCtx.restore();
   const honor=$('studentAchievement').value.trim()||"عنوان التكريم";
   const hInput=Math.max(18,Math.min(60,Number($('honorFontSize').value)||42));let hSize=H*(hInput/1000);const hMin=H*.017,hW=W*.44;let hLines=[];
@@ -442,23 +644,65 @@ function advInit(){
   advStamp.onerror=()=>{if($('advStatus'))$('advStatus').textContent='تعذر تحميل stamp.png';};
   advStamp.src='stamp.png';advBg.src=advTemplateFile;
   Promise.all([document.fonts.load('700 40px "Amiri"'),document.fonts.load('900 30px "Cairo"')]).then(async()=>{await document.fonts.ready;advFontsReady=true;if(advBgLoaded)advDraw();});
-  document.querySelectorAll('#genderGroup .opt-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#genderGroup .opt-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('studentGender').value=b.dataset.value;updateStudentPreview();advDraw();});
-  document.querySelectorAll('#teacherRoleGroup .opt-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#teacherRoleGroup .opt-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('teacherRole').value=b.dataset.value;updateStudentPreview();advDraw();});
+  document.querySelectorAll('#genderGroup .opt-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#genderGroup .opt-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('studentGender').value=b.dataset.value;updateStudentPreview();advDraw();saveDraft();});
+  document.querySelectorAll('#teacherRoleGroup .opt-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#teacherRoleGroup .opt-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('teacherRole').value=b.dataset.value;updateStudentPreview();advDraw();saveDraft();});
 }
-function generateCanvasSafe(){return html2canvas($('certificate'),{scale:2,useCORS:true,allowTaint:true,logging:false,width:1200,height:850,windowWidth:1200});}
-function downloadStudentCert(){ const name=$('studentName').value.trim()||'الطالب'; saveToMasterArchive(name,'adv',advTemplateFile);advDraw();const link=document.createElement('a');link.download=`شهادة_${name}_متقدمة.png`;link.href=advCanvas.toDataURL('image/png');link.click(); }
-function downloadTeacherCert(){ const name=$('teacherName').value.trim()||'المعلم';updateTeacherPreview();saveToMasterArchive(name,'teachers',currentTeacherTheme); generateCanvasSafe().then(c=>{const l=document.createElement('a');l.download=`شهادة_${name}.png`;l.href=c.toDataURL('image/png',1);l.click();}); }
-function shareStudentCertificateDirect(){ const name=$('studentName').value.trim()||'البطل'; const msg=`السلام عليكم 🌟\nمبارك لك يا بطلنا (${name})! ✨\nتفضل شهادة التقدير من أكاديمية تبيان 📜💚`; saveToMasterArchive(name,'adv',advTemplateFile);advDraw(); advCanvas.toBlob(blob=>{const file=new File([blob],`شهادة_${name}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({text:msg,files:[file]});}else{const a=document.createElement('a');a.download=`شهادة_${name}.png`;a.href=advCanvas.toDataURL('image/png');a.click();window.location.href=`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;}}); }
-function shareTeacherCertificateDirect(){ const name=$('teacherName').value.trim()||'المعلم الفاضل'; const msg=`السلام عليكم 🌿\nبارك الله في جهودكم (${name})\nتفضل شهادة التكريم من أكاديمية تبيان 📜`; saveToMasterArchive(name,'teachers',currentTeacherTheme); generateCanvasSafe().then(c=>{c.toBlob(blob=>{const file=new File([blob],`شهادة_${name}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({text:msg,files:[file]});}});}); }
+
+// ===== [19] توليد الصور والتحميل =====
+function generateCanvasSafe(){return html2canvas($('certificate'),{scale:2,useCORS:true,backgroundColor:null});}
+async function downloadTeacherCert(){
+  const name=$('teacherName').value.trim(),title=$('teacherTitle').value.trim();
+  if(!name||!title){showToast('اكتب اسم المعلم وعنوان التكريم الأول','warning');return;}
+  getOrCreateCertNumber(true);
+  updateTeacherPreview();
+  const canvas=await generateCanvasSafe();
+  const a=document.createElement('a');a.download=`شهادة-${name}.png`;a.href=canvas.toDataURL('image/png');a.click();
+  saveToMasterArchive(name,'teachers',currentTeacherTheme);
+  showToast(`تم تحميل الشهادة برقم ${currentCertNumber}`,'success');
+}
+async function downloadStudentCert(){
+  const name=$('studentName').value.trim(),honor=$('studentAchievement').value.trim();
+  if(!name||!honor){showToast('اكتب اسم الطالب وعنوان التكريم الأول','warning');return;}
+  getOrCreateCertNumber(true);
+  updateStudentPreview();advDraw();
+  const a=document.createElement('a');a.download=`شهادة-${name}.png`;a.href=advCanvas.toDataURL('image/png');a.click();
+  saveToMasterArchive(name,'adv',advTemplateFile);
+  showToast(`تم تحميل الشهادة برقم ${currentCertNumber}`,'success');
+}
+async function shareTeacherCertificateDirect(){
+  const name=$('teacherName').value.trim(),title=$('teacherTitle').value.trim();
+  if(!name||!title){showToast('اكتب اسم المعلم وعنوان التكريم الأول','warning');return;}
+  getOrCreateCertNumber(true);
+  updateTeacherPreview();
+  try{
+    const canvas=await generateCanvasSafe();
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    const file=new File([blob],`شهادة-${name}.png`,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'شهادة تقدير'});}
+    else{const a=document.createElement('a');a.download=file.name;a.href=URL.createObjectURL(blob);a.click();showToast('تم تحميل الشهادة - ابعتها من الواتساب','info');}
+  }catch(e){showToast('تعذر المشاركة المباشرة - تم تحميل الشهادة','error');downloadTeacherCert();return;}
+  saveToMasterArchive(name,'teachers',currentTeacherTheme);
+}
+async function shareStudentCertificateDirect(){
+  const name=$('studentName').value.trim(),honor=$('studentAchievement').value.trim();
+  if(!name||!honor){showToast('اكتب اسم الطالب وعنوان التكريم الأول','warning');return;}
+  getOrCreateCertNumber(true);
+  updateStudentPreview();advDraw();
+  try{
+    const blob=await new Promise(r=>advCanvas.toBlob(r,'image/png'));
+    const file=new File([blob],`شهادة-${name}.png`,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'شهادة تقدير'});}
+    else{const a=document.createElement('a');a.download=file.name;a.href=URL.createObjectURL(blob);a.click();showToast('تم تحميل الشهادة - ابعتها من الواتساب','info');}
+  }catch(e){showToast('تعذر المشاركة المباشرة - تم تحميل الشهادة','error');downloadStudentCert();return;}
+  saveToMasterArchive(name,'adv',advTemplateFile);
+}
+// ===== [20] المستمعين =====
+['teacherName','teacherTitle','supervisorName','adminName','teacherReason','teacherNameFontSize','teacherTitleFontSize','teacherDuaFontSize'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{updateTeacherPreview();updateProgress();});});
 ['studentName','studentAchievement','studentTeacher','studentReason','nameFontSize','honorFontSize','duaFontSize'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{updateStudentPreview();advDraw();updateProgress();});});
-['teacherName','teacherTitle','supervisorName','adminName','teacherReason'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{updateTeacherPreview();updateProgress();});});
-studentKind='adv';$('classicWrap').style.display='none';$('advWrap').style.display='block';$('previewTitle').textContent='معاينة الشهادة المتقدمة';
-syncAdvDashboard(advTemplateFile);
-advInit();
-renderHistory();
-renderSupervisorStats();
-updateStudentPreview();
-updateProgress();
+document.addEventListener('input',saveDraft);
+document.addEventListener('change',saveDraft);
+document.addEventListener('DOMContentLoaded',()=>{advInit();loadDraft();updateTeacherPreview();updateStudentPreview();renderHistory();renderSupervisorStats();updateProgress();});
+window.addEventListener('load',()=>{updateTeacherPreview();updateStudentPreview();advDraw();});
 </script>
 </body>
 </html>
