@@ -329,7 +329,7 @@ body.light-mode .nav-tab.active{background:#f5b942;color:#fff}
 <footer class="cert-footer">
 <div class="signature-box"><div class="signature-space" id="dispLabelLeft">اعتماد المشرف</div><div class="signature-line"></div><div class="signature-label" id="dispSigLeft">اسم المشرف</div></div>
 <div class="cert-footer-meta"><div class="print-date" id="dispPrintDate">—</div><div class="cert-number" id="dispCertNumber">—</div></div>
-<div class="cert-footer-center"><div class="stamp-holder"><img src="stamp.png" alt="" class="footer-stamp-img" onerror="this.closest('.cert-footer-center').classList.add('no-stamp')"></div><div class="stamp-caption">ختم الأكاديمية</div></div>
+<div class="cert-footer-center"><div class="stamp-holder"><img src="khetm.png" alt="" class="footer-stamp-img" onerror="this.closest('.cert-footer-center').classList.add('no-stamp')"></div><div class="stamp-caption">ختم الأكاديمية</div></div>
 <div class="signature-box"><div class="signature-space">اعتماد الإدارة</div><div class="signature-line"></div><div class="signature-label" id="dispSigRight">إدارة أكاديمية تبيان</div></div>
 </footer>
 <div class="designer-credits">Designed & Developed by The electronic software system</div>
@@ -671,30 +671,51 @@ async function downloadStudentCert(){
 }
 function waOpen(text){const u='https://wa.me/?text='+encodeURIComponent(text);const w=window.open(u,'_blank');if(!w)location.href=u;}
 function waDownload(blob,fname){const a=document.createElement('a');a.download=fname;a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();}
-function waTeacherMsg(name,title){return 'السلام عليكم ورحمة الله وبركاته 🌹\nيسرّ إدارة أكاديمية تبيان أن تهديكم هذه الشهادة تقديرًا لجهودكم المباركة.\nالمعلم/ـة: '+name+(title?'\nالتكريم: '+title:'')+'\nجزاكم الله خيرًا وبارك في علمكم وعملكم، ونسأل الله أن يتقبل منكم.\n(الشهادة مرفقة بالصورة)\n— أكاديمية تبيان';}
-function waStudentMsg(name,honor){return 'السلام عليكم ورحمة الله وبركاته 🌹\nيسرّ أكاديمية تبيان أن تهدي الطالب/ـة '+name+' هذه الشهادة'+(honor?' تقديرًا لـ: '+honor:'')+'.\nبارك الله فيه/ـا وزاده علمًا ونورًا، وجزى أولياء الأمور خير الجزاء.\n(الشهادة مرفقة بالصورة)\n— أكاديمية تبيان';}
-async function shareCertWA(blob,fname,msg){
+function waTeacherMsg(name,title){return 'السلام عليكم ورحمة الله وبركاته\nمعلمنا المكرم  '+name+'، تتشرف أكاديمية تبيان بتكريمكم، وهذه شهادتكم.\nبارك الله فيكم.🌹';}
+function waStudentMsg(name,honor){const female=($('studentGender')&&$('studentGender').value==='الطالبة المتميزة');return 'السلام عليكم ورحمة الله وبركاته\n'+(female?'بنتنا المكرمة ':'ابننا المكرم ')+name+'، تتشرف أكاديمية تبيان بتكريمكم، وهذه شهادتكم.\nبارك الله فيكم.';}
+let teacherShareCache=null;
+function teacherShareKey(){return ['teacherName','teacherTitle','supervisorName','adminName','teacherReason','teacherNameFontSize','teacherTitleFontSize','teacherDuaFontSize'].map(id=>($(id)?$(id).value:'')).join('|')+'|'+(typeof currentTeacherTheme!=='undefined'?currentTeacherTheme:'');}
+/* يرجع: 'ok' | 'cancel' | 'gesture' (انتهت صلاحية الضغطة) | 'unsupported' */
+async function tryShareFile(blob,fname,msg){
   const file=new File([blob],fname,{type:'image/png'});
   try{
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'شهادة تقدير',text:msg});return true;}
-  }catch(e){if(e&&e.name==='AbortError')return false;}
-  waDownload(blob,fname);
-  waOpen(msg);
-  showToast('تم تحميل الشهادة وفتح واتساب برسالة جاهزة - أرفق الصورة وعدّل الرسالة','info');
-  return true;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});return 'ok';}
+    return 'unsupported';
+  }catch(e){
+    if(e&&e.name==='AbortError')return 'cancel';
+    if(e&&e.name==='NotAllowedError')return 'gesture';
+    return 'unsupported';
+  }
+}
+function waFallback(blob,fname,msg){
+  waDownload(blob,fname);waOpen(msg);
+  showToast('تم تحميل الشهادة وفتح واتساب برسالة جاهزة - أرفق الصورة','info');
 }
 async function shareTeacherCertificateDirect(){
   const name=$('teacherName').value.trim(),title=$('teacherTitle').value.trim();
   if(!name||!title){showToast('اكتب اسم المعلم وعنوان التكريم الأول','warning');return;}
-  getOrCreateCertNumber(true);
-  updateTeacherPreview();
+  const key=teacherShareKey(),fname=`شهادة-${name}.png`,msg=waTeacherMsg(name,title);
   try{
+    if(teacherShareCache&&teacherShareCache.key===key){
+      /* الصورة جاهزة: المشاركة فورًا بدون أي انتظار عشان المتصفح يقبلها */
+      const r=await tryShareFile(teacherShareCache.blob,fname,msg);
+      if(r==='cancel')return;
+      if(r!=='ok')waFallback(teacherShareCache.blob,fname,msg);
+      else saveToMasterArchive(name,'teachers',currentTeacherTheme);
+      return;
+    }
+    getOrCreateCertNumber(true);
+    updateTeacherPreview();
+    showToast('جاري تجهيز الشهادة...','info');
     const canvas=await generateCanvasSafe();
     const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-    const ok=await shareCertWA(blob,`شهادة-${name}.png`,waTeacherMsg(name,title));
-    if(!ok)return;
-  }catch(e){showToast('تعذر إنشاء صورة الشهادة','error');downloadTeacherCert();return;}
-  saveToMasterArchive(name,'teachers',currentTeacherTheme);
+    teacherShareCache={key,blob};
+    const r=await tryShareFile(blob,fname,msg);
+    if(r==='ok'){saveToMasterArchive(name,'teachers',currentTeacherTheme);return;}
+    if(r==='cancel')return;
+    if(r==='gesture'){showToast('الشهادة جاهزة ✅ اضغط «مشاركة عبر واتساب» مرة تانية','success');return;}
+    waFallback(blob,fname,msg);
+  }catch(e){showToast('تعذر إنشاء صورة الشهادة','error');downloadTeacherCert();}
 }
 async function shareStudentCertificateDirect(){
   const name=$('studentName').value.trim(),honor=$('studentAchievement').value.trim();
@@ -703,10 +724,12 @@ async function shareStudentCertificateDirect(){
   updateStudentPreview();advDraw();
   try{
     const blob=await new Promise(r=>advCanvas.toBlob(r,'image/png'));
-    const ok=await shareCertWA(blob,`شهادة-${name}.png`,waStudentMsg(name,honor));
-    if(!ok)return;
+    const fname=`شهادة-${name}.png`,msg=waStudentMsg(name,honor);
+    const r=await tryShareFile(blob,fname,msg);
+    if(r==='cancel')return;
+    if(r!=='ok')waFallback(blob,fname,msg);
+    else saveToMasterArchive(name,'adv',advTemplateFile);
   }catch(e){showToast('تعذر إنشاء صورة الشهادة','error');downloadStudentCert();return;}
-  saveToMasterArchive(name,'adv',advTemplateFile);
 }
 // ===== [20] المستمعين =====
 ['teacherName','teacherTitle','supervisorName','adminName','teacherReason','teacherNameFontSize','teacherTitleFontSize','teacherDuaFontSize'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{updateTeacherPreview();updateProgress();});});
